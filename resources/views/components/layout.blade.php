@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Free Ads</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <link href="{{asset('assets/img/favicon.png')}}" rel="icon">
+    <link href="{{asset('assets/img/apple-touch-icon.png')}}" rel="apple-touch-icon">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link href="{{asset('assets/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+    <link href="{{asset('assets/vendor/bootstrap-icons/bootstrap-icons.css')}}" rel="stylesheet">
+    <link href="{{asset('assets/vendor/swiper/swiper-bundle.min.css')}}" rel="stylesheet">
+    <link href="{{asset('assets/vendor/aos/aos.css')}}" rel="stylesheet">
+    <link href="{{asset('assets/vendor/glightbox/css/glightbox.min.css')}}" rel="stylesheet">
+    <link href="{{asset('assets/vendor/drift-zoom/drift-basic.css')}}" rel="stylesheet">
+    <link href="{{asset('assets/css/main.css')}}" rel="stylesheet">
+</head>
+
+<body class="category-page">
+
+<header id="header" class="header sticky-top">
+    <div class="main-header">
+        <div class="container-fluid container-xl">
+            <div class="d-flex py-3 align-items-center justify-content-between">
+                <a href="index.html" class="logo d-flex align-items-center">
+                    <h1 class="sitename">Free Ads</h1>
+                </a>
+                <form class="search-form desktop-search-form">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Rechercher une pub ...">
+                        <button class="btn" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+                <div class="header-actions d-flex align-items-center justify-content-end">
+                    <button class="header-action-btn mobile-search-toggle d-xl-none" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#mobileSearch" aria-expanded="false"
+                            aria-controls="mobileSearch">
+                        <i class="bi bi-search"></i>
+                    </button>
+                    <div class="dropdown account-dropdown">
+                        <button class="header-action-btn" data-bs-toggle="dropdown">
+                            <i class="bi bi-person"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-header">
+                                <h6>Free Ads</h6>
+
+                            </div>
+                            <div class="dropdown-body">
+                                <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                    <i class="bi bi-person-circle me-2"></i>
+                                    <span>Accueil</span>
+                                </a>
+                                <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                    <i class="bi bi-bag-check me-2"></i>
+                                    <span>Contact</span>
+                                </a>
+
+                            </div>
+                            <div class="dropdown-footer">
+                                <a href="register.html" class="btn btn-primary w-100 mb-2">Connexion</a>
+                                <a href="login.html" class="btn btn-outline-primary w-100">Inscription</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!--<a href="account.html" class="header-action-btn d-none d-md-block">
+                        <i class="bi bi-heart"></i>
+                        <span class="badge">0</span>
+                    </a>
+                    <i class="mobile-nav-toggle d-xl-none bi bi-list me-0"></i>-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="header-nav">
+        <div class="container-fluid container-xl position-relative">
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html">Categories</a></li>
+                    <li><a href="category.html" class="active">Mes pubs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="dropdown"><a href="#"><span>Compte</span> <i
+                                class="bi bi-chevron-down toggle-dropdown"></i></a>
+                        <ul>
+                            <li><a href="#">Connexion</a></li>
+                            <li><a href="#">Inscription</a></li>
+                            <li><a href="#">Déconnexion</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <div class="collapse" id="mobileSearch">
+        <div class="container">
+            <form class="search-form">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Rechercher une pub ...">
+                    <button class="btn" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</header>
+
+{{$slot}}
+
+<footer id="footer" class="footer dark-background">
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="row gy-3 align-items-center">
+                <div class="col-lg-6 col-md-12">
+                    <div class="copyright">
+                        <p>© <span>Copyright</span> <strong class="sitename">Free Ads</strong>. All Rights Reserved.</p>
+                    </div>
+                    <div class="credits mt-1">
+                        Designed by <a href="#">Free Ads</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+        class="bi bi-arrow-up-short"></i></a>
+<div id="preloader"></div>
+<script src="{{asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+<script src="{{asset('assets/vendor/php-email-form/validate.js')}}"></script>
+<script src="{{asset('assets/vendor/swiper/swiper-bundle.min.js')}}"></script>
+<script src="{{asset('assets/vendor/aos/aos.js')}}"></script>
+<script src="{{asset('assets/vendor/glightbox/js/glightbox.min.js')}}"></script>
+<script src="{{asset('assets/vendor/drift-zoom/Drift.min.js')}}"></script>
+<script src="{{asset('assets/vendor/purecounter/purecounter_vanilla.js')}}"></script>
+<script src="{{asset('assets/js/main.js')}}"></script>
+</body>
+</html>
