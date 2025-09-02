@@ -116,6 +116,7 @@
 
 </header>
 
+
 {{$slot}}
 
 <footer id="footer" class="footer dark-background">
@@ -145,5 +146,57 @@
 <script src="{{asset('assets/vendor/drift-zoom/Drift.min.js')}}"></script>
 <script src="{{asset('assets/vendor/purecounter/purecounter_vanilla.js')}}"></script>
 <script src="{{asset('assets/js/main.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script type="text/javascript">
+    $('.alert')
+        .fadeIn(300)
+        .delay(2800)
+        .animate({ marginRight: '-100%' }, 1000, 'swing',function() {
+                $(this).remove()
+            }
+        );
+</script>
 </body>
 </html>
+<style>
+    .alert {
+        font-family: Arial, sans-serif;
+        padding: 8px 30px;
+        border-radius: 4px;
+        font-weight: 400;
+        position: fixed;
+        /*top: 20px;*/
+        top: 200px;
+        right: 20px;
+        font-size: 16px;
+        color: #fff;
+        z-index: 10000;
+    }
+
+
+    .alert-success {
+        background-color: green;
+        color: #fff;
+    }
+
+    .alert-danger {
+        background: #d14130;
+        color: #fff;
+    }
+
+    .alert-warning {
+        color: #FFF;
+        background: #00baf3;
+        border-color: #faebcc;
+    }
+
+    @media only screen and (max-width: 1050px) {
+        .flash {
+            text-align: center;
+            right: 0;
+            left: 50%;
+            width: 300px;
+            margin-left: -150px;
+        }
+    }
+</style>

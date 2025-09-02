@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\AdsRequest;
 use App\Models\Ads;
 use App\Models\Category;
 use Illuminate\Http\Request;
@@ -16,19 +17,34 @@ class AdsController extends Controller
     public function doNew(Request $request)
     {
         $infos = $request->all();
-        $validateInfos = $request->validate([
+        /*$request->validate([
+            "title" => "required",
+            "description" => "required",
+            "category_id" => "required",
+            "price" => "required",
+            "user_id" => "required",
+            "adresse" => "required",
+            "image" => "required|image|mimes:jpeg,png,jpg,gif|max:2048"
+        ]);*/
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('images', 'public');
+            $ads = new Ads();
+            $ads->name = $infos['title'];
+            $ads->description = $infos['description'];
+            $ads->price = $infos['price'];
+            $ads->image = $path;
+            $ads->location = $infos['adresse'];
+            $ads->category_id = $infos['category_id'];
+            $ads->user_id = 1;
+            $ads->save();
+            session()->flash('success', 'Ads ajouté avec succès');
+            return redirect('/');
+        }else{
+            redirect()->back()->withInput();
 
-        ]);
-        $ads = new Ads();
-        $ads->name = $infos['title'];
-        $ads->description = $infos['description'];
-        $ads->price = $infos['price'];
-        $ads->image = "1.jpg";
-        $ads->location = $infos['adresse'];
-        $ads->category_id = $infos['category_id'];
-        $ads->user_id = 1;
-        $ads->save();
-        return redirect('/');
+        }
+
+
 
 
     }

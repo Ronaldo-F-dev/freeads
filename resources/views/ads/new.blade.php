@@ -21,7 +21,8 @@
                                     <h3>Publication</h3>
                                     <p>Ajouter une nouvelle publication</p>
                                 </div>
-                                <form class="auth-form-content" method="post">
+
+                                <form class="auth-form-content" method="post" enctype="multipart/form-data">
                                     <div class="input-group mb-3">
                                         <select class="form-select" name="category_id" id="category_id" required>
                                             @foreach ($category as $cat)
@@ -29,12 +30,17 @@
                                             @endforeach
                                         </select>
                                     </div>
+                                    @error('category_id')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                     <div class="input-group mb-3">
                                         <span class="input-icon"><i class="bi bi-pencil"></i></span>
                                         <input type="text" class="form-control" placeholder="titre de la publication"
                                                required="" name="title">
                                     </div>
-
+                                    @error('title')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                     <div class="col-12 mb-3">
                                         <div class="form-group">
                                             <div class="input-with-icon">
@@ -42,24 +48,35 @@
                                             </div>
                                         </div>
                                     </div>
+                                    @error('description')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                     <div class="input-group mb-3">
-                                        <input type="file" class="form-control" required="" name="image">
+                                        <input type="file" class="form-control" required="" name="image" accept="image/*">
                                     </div>
+                                    @error('image')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                     <div class="input-group mb-3">
                                         <span class="input-icon"><i class="bi bi-cash"></i></span>
                                         <input type="number" class="form-control" placeholder="prix"
                                                required="" name="price">
                                     </div>
+                                    @error('price')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                     <div class="input-group mb-3">
                                         <span class="input-icon"><i class="bi bi-telegram"></i></span>
                                         <input type="text" class="form-control" placeholder="Adresse"
-                                               required="" name="adresse">
+                                               required="" name="adresse" value="{{old("adresse")}}">
                                     </div>
+                                    @error('adresse')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
                                     @csrf
                                     <button type="submit" class="auth-btn primary-btn mb-3">
                                         Publier
                                     </button>
-
                                 </form>
                             </div>
                         </div>

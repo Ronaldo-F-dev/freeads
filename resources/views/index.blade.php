@@ -97,6 +97,7 @@
                                         </select>
                                     </div>
                                 </div>
+                                @include('components/flash-messages')
                             </div>
                         </div>
                     </div>
