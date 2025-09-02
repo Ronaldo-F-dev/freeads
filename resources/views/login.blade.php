@@ -20,27 +20,50 @@
                                 <div class="form-header">
                                     <h3>Bon retour</h3>
                                     <p>Connectez-vous à votre compte</p>
+
+                                    @if($errors->any())
+                                    <div class="bg-red p-3">
+                                        <p class="text-red-700">Erreur: </p>
+                                        <span class="text-red-700">
+                                            {{$errors->first()}}
+                                        </span>
+                                        <br>
+                                    </div>
+                                    @endif
                                 </div>
 
+<<<<<<< HEAD
                                 <form class="auth-form-content" method="post">
+=======
+                                <form class="auth-form-content" method="POST" action="{{route('login.submit')}}">
+                                <!-- pour proteger les donnees contre les attaques crsf    -->
+                                @csrf
+>>>>>>> login
                                     <div class="input-group mb-3">
-                    <span class="input-icon">
-                      <i class="bi bi-envelope"></i>
-                    </span>
-                                        <input type="email" class="form-control" placeholder="Adresse email" required=""
-                                               autocomplete="email">
+                                        <span class="input-icon">
+                                        <i class="bi bi-envelope"></i>
+                                        </span>
+                                        <input type="email" class="form-control" name="email" placeholder="Adresse email" required=""
+                                               autocomplete="email" value="{{old('email')}}">
+                                               <!-- @error('email')
+                                               <p class="text-red mt-3"> {{$message}} </p>
+                                               @enderror -->
                                     </div>
 
                                     <div class="input-group mb-3">
-                    <span class="input-icon">
-                      <i class="bi bi-lock"></i>
-                    </span>
-                                        <input type="password" class="form-control" placeholder="Mot de passe"
+                                        <span class="input-icon">
+                                        <i class="bi bi-lock"></i>
+                                        </span>
+                                        <input type="password" class="form-control" name="password" placeholder="Mot de passe"
                                                required=""
-                                               autocomplete="current-password">
+                                               autocomplete="current-password" value="{{old('password')}}">
                                         <span class="password-toggle">
-                      <i class="bi bi-eye"></i>
-                    </span>
+                                        <i class="bi bi-eye"></i>
+                                        </span>
+
+                                        @error('password')
+                                        <p class="text-red mt-3"> {{$message}} </p>
+                                        @enderror
                                     </div>
 
                                     <div class="form-options mb-4">
@@ -51,7 +74,7 @@
                                         <a href="#" class="forgot-password">Mot de passe oublié ?</a>
                                     </div>
 
-                                    <button type="submit" class="auth-btn primary-btn mb-3">
+                                    <button type="submit" name="submit" class="auth-btn primary-btn mb-3">
                                         Se connecter
                                         <i class="bi bi-arrow-right"></i>
                                     </button>
