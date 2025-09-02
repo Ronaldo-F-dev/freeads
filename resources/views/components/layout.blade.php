@@ -29,7 +29,7 @@
     <div class="main-header">
         <div class="container-fluid container-xl">
             <div class="d-flex py-3 align-items-center justify-content-between">
-                <a href="index.html" class="logo d-flex align-items-center">
+                <a href="/" class="logo d-flex align-items-center">
                     <h1 class="sitename">Free Ads</h1>
                 </a>
                 <form class="search-form desktop-search-form">
@@ -56,27 +56,26 @@
 
                             </div>
                             <div class="dropdown-body">
-                                <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                <a class="dropdown-item d-flex align-items-center" href="/">
                                     <i class="bi bi-person-circle me-2"></i>
                                     <span>Accueil</span>
                                 </a>
-                                <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                <a class="dropdown-item d-flex align-items-center" href="/contact">
                                     <i class="bi bi-bag-check me-2"></i>
                                     <span>Contact</span>
                                 </a>
+                                @auth<a class="dropdown-item d-flex align-items-center" href="/logout">
+                                    <i class="bi bi-logout me-2"></i>
+                                    <span>Déconnexion</span>
+                                </a>@endauth
 
                             </div>
                             <div class="dropdown-footer">
-                                <a href="register.html" class="btn btn-primary w-100 mb-2">Connexion</a>
-                                <a href="login.html" class="btn btn-outline-primary w-100">Inscription</a>
+                                @guest<a href="/login" class="btn btn-primary w-100 mb-2">Connexion</a>
+                                <a href="/register" class="btn btn-outline-primary w-100">Inscription</a>@endguest
                             </div>
                         </div>
                     </div>
-                    <!--<a href="account.html" class="header-action-btn d-none d-md-block">
-                        <i class="bi bi-heart"></i>
-                        <span class="badge">0</span>
-                    </a>
-                    <i class="mobile-nav-toggle d-xl-none bi bi-list me-0"></i>-->
                 </div>
             </div>
         </div>
@@ -85,19 +84,20 @@
         <div class="container-fluid container-xl position-relative">
             <nav id="navmenu" class="navmenu">
                 <ul>
-                    <li><a href="index.html">Accueil</a></li>
-                    <li><a href="about.html">Categories</a></li>
-                    <li><a href="category.html" class="active">Mes pubs</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li class="dropdown"><a href="#"><span>Compte</span> <i
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/">Categories</a></li>
+                    @auth<li><a href="/" class="active">Mes pubs</a></li>@endauth
+                    <li><a href="/contact">Contact</a></li>
+                    @auth<li><a href="/logout">Déconnexion</a></li>@endauth
+                    @guest<li class="dropdown"><a href="#"><span>Compte</span> <i
                                 class="bi bi-chevron-down toggle-dropdown"></i></a>
                         <ul>
                             <li><a href="{{route('login.submit')}}">Connexion</a></li>
-                            <li><a href="#">Inscription</a></li>
-                            <li><a href="#">Déconnexion</a></li>
+                            <li><a href="/login">Inscription</a></li>
+
                         </ul>
 
-                    </li>
+                    </li>@endguest
                 </ul>
             </nav>
         </div>
@@ -116,7 +116,6 @@
     </div>
 
 </header>
-
 
 {{$slot}}
 

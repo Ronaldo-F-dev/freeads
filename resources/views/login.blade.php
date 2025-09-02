@@ -30,15 +30,8 @@
                                         <br>
                                     </div>
                                     @endif
-                                </div>
-
-<<<<<<< HEAD
-                                <form class="auth-form-content" method="post">
-=======
-                                <form class="auth-form-content" method="POST" action="{{route('login.submit')}}">
-                                <!-- pour proteger les donnees contre les attaques crsf    -->
+                                </div><form class="auth-form-content" method="POST" action="{{route('login.submit')}}">
                                 @csrf
->>>>>>> login
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
                                         <i class="bi bi-envelope"></i>

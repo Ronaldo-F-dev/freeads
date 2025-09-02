@@ -10,14 +10,15 @@ class AuthController extends Controller
     // Redirect if user connected
     public function showLogin(){
         if(Auth::check()){
-            return redirect()->route('index');
+            session()->flash('danger', 'Vous êtes déjà connecté.');
+            return redirect()->route('home');
         }
         return view('login');
     }
 
     // logique login
-    public function login(Request $request){ 
-   
+    public function login(Request $request){
+
         /*$request ->validate([
             'email' => 'required|email',
             'password' => 'required|string'
@@ -37,10 +38,11 @@ class AuthController extends Controller
     }
 
 
-    // Fonction logout 
+    // Fonction logout
 
     public function logout(){
         Auth::logout();
+        session()->flash('success', 'Bye Bye');
         return redirect('/login');
     }
 

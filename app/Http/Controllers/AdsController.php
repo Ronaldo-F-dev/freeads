@@ -7,6 +7,7 @@ use App\Mail\AdsNew;
 use App\Models\Ads;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 
 class AdsController extends Controller
@@ -18,8 +19,12 @@ class AdsController extends Controller
     }
     public function doNew(Request $request)
     {
+        if(!Auth::check()){
+            session()->flash('danger', 'Veuillez-vous connecter.');
+            return redirect()->route('login');
+        }
         $infos = $request->all();
-        $request->validate([
+        /*$request->validate([
             'title' => 'required',
             'description' => 'required',
             'price' => 'required|numeric',
@@ -27,7 +32,7 @@ class AdsController extends Controller
             'category_id' => 'required',
             'image' => 'mimes:jpeg,jpg,png',
             'user_id' => 'required',
-        ]);
+        ]);*/
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('images', 'public');
             $ads = new Ads();
@@ -50,6 +55,10 @@ class AdsController extends Controller
 
     public function edit(Request $request,$id)
     {
+        if(!Auth::check()){
+            session()->flash('danger', 'Veuillez-vous connecter.');
+            return redirect()->route('login');
+        }
         $ads = Ads::findOrFail($id);
         $category = Category::all();
         return view('ads.edit',compact('ads','category'));
