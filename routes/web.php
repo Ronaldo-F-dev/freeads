@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -11,6 +12,5 @@ Route::get('/login', function () {
 });
 
 
-Route::get('/ads/new', function () {
-    return view('ads.new');
-});
+Route::get('/ads/new', [AdsController::class,"new"])->name("ads.new");
+Route::post('/ads/new', [AdsController::class,"doNew"]);

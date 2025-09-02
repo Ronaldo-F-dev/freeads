@@ -22,7 +22,7 @@
                                     <p>Connectez-vous à votre compte</p>
                                 </div>
 
-                                <form class="auth-form-content">
+                                <form class="auth-form-content" method="post">
                                     <div class="input-group mb-3">
                     <span class="input-icon">
                       <i class="bi bi-envelope"></i>

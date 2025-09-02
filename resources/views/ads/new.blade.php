@@ -21,55 +21,48 @@
                                     <h3>Publication</h3>
                                     <p>Ajouter une nouvelle publication</p>
                                 </div>
-
-                                <form class="auth-form-content">
+                                <form class="auth-form-content" method="post">
                                     <div class="input-group mb-3">
-                    <span class="input-icon">
-                      <i class="bi bi-envelope"></i>
-                    </span>
-                                        <input type="email" class="form-control" placeholder="Adresse email" required=""
-                                               autocomplete="email">
+                                        <select class="form-select" id="sortBy">
+                                            <option selected="">Featured</option>
+                                            <option>Price: Low to High</option>
+                                            <option>Price: High to Low</option>
+                                            <option>Customer Rating</option>
+                                            <option>Newest Arrivals</option>
+                                        </select>
                                     </div>
 
                                     <div class="input-group mb-3">
-                    <span class="input-icon">
-                      <i class="bi bi-lock"></i>
-                    </span>
-                                        <input type="password" class="form-control" placeholder="Mot de passe"
-                                               required=""
-                                               autocomplete="current-password">
-                                        <span class="password-toggle">
-                      <i class="bi bi-eye"></i>
-                    </span>
+                                        <span class="input-icon"><i class="bi bi-pencil"></i></span>
+                                        <input type="text" class="form-control" placeholder="titre de la publication"
+                                               required="" name="title">
                                     </div>
 
-                                    <div class="form-options mb-4">
-                                        <div class="remember-me">
-                                            <input type="checkbox" id="rememberLogin">
-                                            <label for="rememberLogin">Garder ma session active</label>
+                                    <div class="col-12 mb-3">
+                                        <div class="form-group">
+                                            <div class="input-with-icon">
+                                                <textarea class="form-control" name="description" placeholder="description" style="height: 180px" required=""></textarea>
+                                            </div>
                                         </div>
-                                        <a href="#" class="forgot-password">Mot de passe oublié ?</a>
                                     </div>
-
+                                    <div class="input-group mb-3">
+                                        <input type="file" class="form-control" required="" name="image">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <span class="input-icon"><i class="bi bi-cash"></i></span>
+                                        <input type="number" class="form-control" placeholder="prix"
+                                               required="" name="price">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <span class="input-icon"><i class="bi bi-telegram"></i></span>
+                                        <input type="text" class="form-control" placeholder="Adresse"
+                                               required="" name="adresse">
+                                    </div>
+                                    @csrf
                                     <button type="submit" class="auth-btn primary-btn mb-3">
-                                        Se connecter
-                                        <i class="bi bi-arrow-right"></i>
+                                        Publier
                                     </button>
 
-                                    <div class="divider">
-                                        <span>ou</span>
-                                    </div>
-
-                                    <button type="button" class="auth-btn social-btn">
-                                        <i class="bi bi-google"></i>
-                                        Continuer avec Google
-                                    </button>
-
-                                    <div class="switch-form">
-                                        <span>Pas de compte ?</span>
-                                        <button type="button" class="switch-btn" data-target="register">Créer un compte
-                                        </button>
-                                    </div>
                                 </form>
                             </div>
                         </div>
