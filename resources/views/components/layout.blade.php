@@ -92,10 +92,11 @@
                     <li class="dropdown"><a href="#"><span>Compte</span> <i
                                 class="bi bi-chevron-down toggle-dropdown"></i></a>
                         <ul>
-                            <li><a href="#">Connexion</a></li>
+                            <li><a href="{{route('login.submit')}}">Connexion</a></li>
                             <li><a href="#">Inscription</a></li>
                             <li><a href="#">Déconnexion</a></li>
                         </ul>
+
                     </li>
                 </ul>
             </nav>
