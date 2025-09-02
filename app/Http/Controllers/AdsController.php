@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AdsRequest;
+use App\Mail\AdsNew;
 use App\Models\Ads;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class AdsController extends Controller
 {
@@ -37,6 +39,7 @@ class AdsController extends Controller
             $ads->category_id = $infos['category_id'];
             $ads->user_id = 1;
             $ads->save();
+            Mail::to('destinataire@example.com')->send(new AdsNew());
             session()->flash('success', 'Ads ajouté avec succès');
             return redirect('/');
         }else{
