@@ -23,15 +23,12 @@
                                 </div>
                                 <form class="auth-form-content" method="post">
                                     <div class="input-group mb-3">
-                                        <select class="form-select" id="sortBy">
-                                            <option selected="">Featured</option>
-                                            <option>Price: Low to High</option>
-                                            <option>Price: High to Low</option>
-                                            <option>Customer Rating</option>
-                                            <option>Newest Arrivals</option>
+                                        <select class="form-select" name="category_id" id="category_id" required>
+                                            @foreach ($category as $cat)
+                                                <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
-
                                     <div class="input-group mb-3">
                                         <span class="input-icon"><i class="bi bi-pencil"></i></span>
                                         <input type="text" class="form-control" placeholder="titre de la publication"

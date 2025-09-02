@@ -21,7 +21,7 @@ return new class extends Migration
             $table->unsignedBigInteger("user_id");
             $table->foreign("user_id")->on("users")->references("id");
             $table->unsignedBigInteger("category_id");
-            $table->foreign("category_id")->on("category")->references("id");
+            $table->foreign("category_id")->on("categories")->references("id");
             $table->timestamps();
         });
     }
