@@ -19,19 +19,19 @@ class AdsController extends Controller
     public function doNew(Request $request)
     {
         $infos = $request->all();
-        /*$request->validate([
-            "title" => "required",
-            "description" => "required",
-            "category_id" => "required",
-            "price" => "required",
-            "user_id" => "required",
-            "adresse" => "required",
-            "image" => "required|image|mimes:jpeg,png,jpg,gif|max:2048"
-        ]);*/
+        $request->validate([
+            'title' => 'required',
+            'description' => 'required',
+            'price' => 'required|numeric',
+            'location' => 'required',
+            'category_id' => 'required',
+            'image' => 'mimes:jpeg,jpg,png',
+            'user_id' => 'required',
+        ]);
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('images', 'public');
             $ads = new Ads();
-            $ads->name = $infos['title'];
+            $ads->title = $infos['title'];
             $ads->description = $infos['description'];
             $ads->price = $infos['price'];
             $ads->image = $path;
@@ -46,9 +46,27 @@ class AdsController extends Controller
             redirect()->back()->withInput();
 
         }
+    }
 
+    public function edit(Request $request,$id)
+    {
+        $ads = Ads::findOrFail($id);
+        $category = Category::all();
+        return view('ads.edit',compact('ads','category'));
+    }
 
-
+    public function update(Request $request,Ads $ads)
+    {
+        /*$request->validate([
+            'title' => 'required',
+            'description' => 'required',
+            'price' => 'required|numeric',
+            'location' => 'required',
+            'category_id' => 'required',
+            'user_id' => 'required',
+        ]);*/
+        $ads->update($request->all());
+        return redirect()->route('home')->with('success', 'Publicité mise à jour avec succès.');
 
     }
 }
