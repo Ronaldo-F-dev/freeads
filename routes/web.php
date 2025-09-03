@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdsController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ArtController;
 
 
 
@@ -24,3 +25,4 @@ Route::put("/ads/{id}", [AdsController::class,"update"])->name("ads.update");
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
 Route::get("/profil",[ProfilController::class,"show"])->name("show.profil");
 Route::post('/register', [RegisterController::class, 'Register'])->name('regtration.register');
+Route::post('/article',[ArtController::class,'showPrivate'])->name('Personel');
