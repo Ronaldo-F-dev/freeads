@@ -103,6 +103,16 @@ class AdsController extends Controller
         }
         $ads->update($validatedData);
 
-        return redirect()->route('home')->with('success', 'Publicité mise à jour avec succès.');
+        return redirect()->route('home')->with('success', 'Annonce mise à jour avec succès.');
+    }
+
+    public function delete(Request $request, $id)
+    {
+        $ads = Ads::findOrFail($id);
+        if ($ads->user_id !== Auth::id()) {
+            abort(403, 'Action non autorisée.');
+        }
+        $ads->delete();
+        return redirect()->route('home')->with('success', 'Annonce supprimée avec succès.');
     }
 }

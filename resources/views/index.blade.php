@@ -139,8 +139,20 @@
                                                 </h4>
                                                 <p class="produit-description">{{ Str::limit($ad->description, 60) }}</p>
                                                 <div class="product-meta">
-                                                    <small class="text-muted">Par {{ $ad->user->name ?? 'Anonyme' }}</small>
+                                                    <small class="text-muted">Par {{$ad->user->id === Auth::id() ? "vous" : $ad->user->name ?? 'Anonyme' }}</small>
                                                 </div>
+                                                @if($ad->user->id === Auth::id())
+                                                    <div class="d-flex justify-content-between mx-auto">
+                                                        <a href="{{route('ads.edit', $ad->id)}}"><i class="text text-warning bi bi-pencil"></i></a>
+                                                        <a href="#" onclick="if(confirm('Attention ! Supprimer ? ')){document.getElementById('deleteForm{{$ad->id}}').submit();}">
+                                                            <i class="text text-danger bi bi-trash"></i>
+                                                        </a>
+                                                        <form method="post" action="{{route('ads.delete',$ad->id)}}" id="deleteForm{{$ad->id}}">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                        </form>
+                                                    </div>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
