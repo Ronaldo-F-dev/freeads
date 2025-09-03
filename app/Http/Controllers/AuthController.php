@@ -45,5 +45,10 @@ class AuthController extends Controller
         session()->flash('success', 'Bye Bye');
         return redirect('/login');
     }
+  
+    // reset password 
+    public function reset_password(){
+        
+    }
 
 }

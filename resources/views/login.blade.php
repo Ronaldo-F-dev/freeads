@@ -32,6 +32,10 @@
                                     @endif
                                 </div><form class="auth-form-content" method="POST" action="{{route('login.submit')}}">
                                 @csrf
+                                @session("success")
+                                <div class="alert alert-success">{{ $value }}</div>
+
+                                @endsession
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
                                         <i class="bi bi-envelope"></i>
@@ -64,7 +68,7 @@
                                             <input type="checkbox" id="rememberLogin">
                                             <label for="rememberLogin">Garder ma session active</label>
                                         </div>
-                                        <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                                        <a href="{{route('password.forgot')}}" class="forgot-password">Mot de passe oublié ?</a>
                                     </div>
 
                                     <button type="submit" name="submit" class="auth-btn primary-btn mb-3">
