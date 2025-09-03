@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -64,7 +63,14 @@
                                     <i class="bi bi-phone me-2"></i>
                                     <span>Contact</span>
                                 </a>
-                                @auth<li>
+                                @auth
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center" href="{{route('show.profil')}}">
+                                            <i class="bi bi-person me-2"></i>
+                                            <span>Mon profil</span>
+                                        </a>
+                                    </li>
+                                    <li>
                                     <a class="dropdown-item d-flex align-items-center" href="#" onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('logoutForm').submit();}">
                                         <i class="bi bi-power me-2"></i>
                                         <span>Déconnexion</span>
@@ -90,7 +96,8 @@
                 <ul>
                     <li><a href="/">Accueil</a></li>
                     <li><a href="/">Categories</a></li>
-                    @auth<li><a href="/" class="active">Mes annonces</a></li>@endauth
+                    @auth<li>
+                        <a href="/" class="active">Mes annonces</a></li>@endauth
                     <li><a href="/contact">Contact</a></li>
 
                     @guest<li class="dropdown"><a href="#"><span>Compte</span> <i
@@ -143,7 +150,6 @@
         class="bi bi-arrow-up-short"></i></a>
 <div id="preloader"></div>
 <script src="{{asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
-<script src="{{asset('assets/vendor/php-email-form/validate.js')}}"></script>
 <script src="{{asset('assets/vendor/swiper/swiper-bundle.min.js')}}"></script>
 <script src="{{asset('assets/vendor/aos/aos.js')}}"></script>
 <script src="{{asset('assets/vendor/glightbox/js/glightbox.min.js')}}"></script>

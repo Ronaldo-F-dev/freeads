@@ -33,7 +33,7 @@ class AdsController extends Controller
         $validatedData = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:2000',
-            'price' => 'required|numeric|min:0',
+            'price' => 'required|numeric|min:1',
             'adresse' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
             'image' => 'required|image|mimes:jpeg,jpg,png,webp|max:2048',
