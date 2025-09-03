@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Free Ads</title>
+    <title>Free Annonces</title>
     <meta name="description" content="">
     <meta name="keywords" content="">
     <link href="{{asset('assets/img/favicon.png')}}" rel="icon">
@@ -52,23 +52,27 @@
                         </button>
                         <div class="dropdown-menu">
                             <div class="dropdown-header">
-                                <h6>Free Ads</h6>
+                                <h6>Free Annonces</h6>
 
                             </div>
                             <div class="dropdown-body">
                                 <a class="dropdown-item d-flex align-items-center" href="/">
-                                    <i class="bi bi-person-circle me-2"></i>
+                                    <i class="bi bi-house me-2"></i>
                                     <span>Accueil</span>
                                 </a>
                                 <a class="dropdown-item d-flex align-items-center" href="/contact">
-                                    <i class="bi bi-bag-check me-2"></i>
+                                    <i class="bi bi-phone me-2"></i>
                                     <span>Contact</span>
                                 </a>
-                                @auth<a class="dropdown-item d-flex align-items-center" href="#">
-                                    <i class="bi bi-logout me-2"></i>
-                                    <span>Déconnexion</span>
-                                </a>@endauth
-
+                                @auth<li>
+                                    <a class="dropdown-item d-flex align-items-center" href="#" onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('logoutForm').submit();}">
+                                        <i class="bi bi-power me-2"></i>
+                                        <span>Déconnexion</span>
+                                    </a>
+                                    <form method="post" id="logoutForm" action="/logout">
+                                        @csrf
+                                    </form>
+                                </li>@endauth
                             </div>
                             <div class="dropdown-footer">
                                 @guest<a href="/login" class="btn btn-primary w-100 mb-2">Connexion</a>
@@ -88,12 +92,7 @@
                     <li><a href="/">Categories</a></li>
                     @auth<li><a href="/" class="active">Mes annonces</a></li>@endauth
                     <li><a href="/contact">Contact</a></li>
-                    @auth<li>
-                        <a href="#" onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('logoutForm').submit();}">Déconnexion</a>
-                        <form method="post" id="logoutForm" action="/logout">
-                            @csrf
-                        </form>
-                    </li>@endauth
+
                     @guest<li class="dropdown"><a href="#"><span>Compte</span> <i
                                 class="bi bi-chevron-down toggle-dropdown"></i></a>
                         <ul>

@@ -27,10 +27,10 @@
                   <img src="assets/img/person/person-f-1.webp" alt="Profile" loading="lazy">
                   <span class="status-badge"><i class="bi bi-shield-check"></i></span>
                 </div>
-                <h4>AWADEME Ronaldo</h4>
+                <h4>{{$user->name}}</h4>
                 <div class="user-status">
                   <i class="bi bi-award"></i>
-                  <span>Membre depuis -----</span>
+                  <span>Membre depuis {{ $user->created_at->diffForHumans()}}</span>
                 </div>
               </div>
 
@@ -43,20 +43,20 @@
                       <span class="badge">3</span>
                     </a>
                   </li>
-                  
-                  
-                  
+
+
+
                   <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="tab" href="#addresses">
                       <i class="bi bi-geo-alt"></i>
                       <span>Adresse</span>
                     </a>
                   </li>
-                  
+
                 </ul>
 
                 <div class="menu-footer">
-                  
+
                   <a href="#" class="logout-link">
                     <i class="bi bi-box-arrow-right"></i>
                     <span>Déconnexion</span>
