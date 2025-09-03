@@ -127,6 +127,7 @@
                                             <div class="product-image">
                                                 @if($ad->image)
                                                     <img src="{{ asset('storage/' . $ad->image) }}" class="main-image img-fluid" alt="{{ $ad->title }}">
+                                                    <img src="{{ asset('storage/' . $ad->image) }}" class="hover-image img-fluid" alt="Product Variant">
                                                 @else
                                                     <img src="{{ asset('assets/img/placeholder.jpg') }}" class="main-image img-fluid" alt="{{ $ad->title }}">
                                                 @endif
