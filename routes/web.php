@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdsController;
@@ -18,3 +19,4 @@ Route::delete("/ads/{id}", [AdsController::class,"delete"])->name("ads.delete");
 Route::get("/profil",[ProfilController::class,"show"])->name("show.profil");
 Route::put("/profil",[ProfilController::class,"update"])->name("update.profil");
 Route::put("/profil/update/password",[ProfilController::class,"changePassword"])->name("update.password");
+Route::post("/search",[SearchController::class,"search"])->name("ads.search");

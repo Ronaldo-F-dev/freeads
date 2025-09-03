@@ -169,53 +169,9 @@
                             </div>
                         </div>
                     </section>
-                    <section id="category-pagination" class="category-pagination section">
-                        <div class="container" id="pagination-container">
-                            @if($ads->hasPages())
-                                <nav class="d-flex justify-content-center" aria-label="Page navigation">
-                                    <ul class="pagination-custom">
-                                        @if($ads->onFirstPage())
-                                            <li class="disabled">
-                                            <span aria-label="Previous page">
-                                                <i class="bi bi-arrow-left"></i>
-                                                <span class="d-none d-sm-inline">Précédent</span>
-                                            </span>
-                                            </li>
-                                        @else
-                                            <li>
-                                                <a href="#" data-page="{{ $ads->currentPage() - 1 }}" class="pagination-link" aria-label="Previous page">
-                                                    <i class="bi bi-arrow-left"></i>
-                                                    <span class="d-none d-sm-inline">Précédent</span>
-                                                </a>
-                                            </li>
-                                        @endif
-                                        @foreach($ads->getUrlRange(1, $ads->lastPage()) as $page => $url)
-                                            @if($page == $ads->currentPage())
-                                                <li><span class="active">{{ $page }}</span></li>
-                                            @else
-                                                <li><a href="#" data-page="{{ $page }}" class="pagination-link">{{ $page }}</a></li>
-                                            @endif
-                                        @endforeach
-                                            @if($ads->hasMorePages())
-                                            <li>
-                                                <a href="#" data-page="{{ $ads->currentPage() + 1 }}" class="pagination-link" aria-label="Next page">
-                                                    <span class="d-none d-sm-inline">Suivant</span>
-                                                    <i class="bi bi-arrow-right"></i>
-                                                </a>
-                                            </li>
-                                        @else
-                                            <li class="disabled">
-                                            <span aria-label="Next page">
-                                                <span class="d-none d-sm-inline">Suivant</span>
-                                                <i class="bi bi-arrow-right"></i>
-                                            </span>
-                                            </li>
-                                        @endif
-                                    </ul>
-                                </nav>
-                            @endif
-                        </div>
-                    </section>
+
+                            {{$ads->links()}}
+                        
                 </div>
             </div>
         </div>

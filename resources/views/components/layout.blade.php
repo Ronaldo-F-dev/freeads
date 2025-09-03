@@ -31,9 +31,10 @@
                 <a href="/" class="logo d-flex align-items-center">
                     <h1 class="sitename">Free Annonces</h1>
                 </a>
-                <form class="search-form desktop-search-form">
+                <form class="search-form desktop-search-form" id="searchAdsForm" method="POST" action="{{route('ads.search')}}">
+                    @csrf
                     <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Rechercher une pub ...">
+                        <input type="text" class="form-control" placeholder="Rechercher une pub ..." name="annonce">
                         <button class="btn" type="submit">
                             <i class="bi bi-search"></i>
                         </button>
@@ -157,6 +158,11 @@
 <script src="{{asset('assets/vendor/purecounter/purecounter_vanilla.js')}}"></script>
 <script src="{{asset('assets/js/main.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    $(document).ready(function(){
+
+    });
+</script>
 <script type="text/javascript">
     $('.alert')
         .fadeIn(300)

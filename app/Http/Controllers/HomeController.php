@@ -18,4 +18,7 @@ class HomeController extends Controller
             ->paginate(6);
         return view('index', compact('categories','ads'));
     }
+
+
+
 }
