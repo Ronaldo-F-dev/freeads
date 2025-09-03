@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\AdsRequest;
+use App\Mail\AdsNew;
+use App\Models\Ads;
+use App\Models\Category;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Gate;
+
+class AdsController extends Controller
+{
+    public function new(Request $request)
+    {
+        if (!Auth::check()) {
+            session()->flash('danger', 'Veuillez-vous connecter.');
+            return redirect()->route('login');
+        }
+        $category = Category::all();
+        return view('ads.new', compact('category'));
+    }
+
+    public function doNew(Request $request)
+    {
+        if (!Auth::check()) {
+            session()->flash('danger', 'Veuillez-vous connecter.');
+            return redirect()->route('login');
+        }
+
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string|max:2000',
+            'price' => 'required|numeric|min:0',
+            'adresse' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
+            'image' => 'required|image|mimes:jpeg,jpg,png,webp|max:2048',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $imageName = time() . '_' . uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
+            $path = $request->file('image')->storeAs('images', $imageName, 'public');
+
+            $ads = new Ads();
+            $ads->title = $validatedData['title'];
+            $ads->description = $validatedData['description'];
+            $ads->price = $validatedData['price'];
+            $ads->image = $path;
+            $ads->location = $validatedData['adresse'];
+            $ads->category_id = $validatedData['category_id'];
+            $ads->user_id = Auth::id();
+            $ads->save();
+
+            Mail::to(Auth::user()->email)->send(new AdsNew());
+            session()->flash('success', 'Annonce ajoutée avec succès');
+            return redirect('/');
+        } else {
+            return redirect()->back()->withInput()->withErrors(['image' => 'Une image est requise']);
+        }
+    }
+
+    public function edit(Request $request, $id)
+    {
+        if (!Auth::check()) {
+            session()->flash('danger', 'Veuillez-vous connecter.');
+            return redirect()->route('login');
+        }
+
+        $ads = Ads::findOrFail($id);
+
+        if ($ads->user_id !== Auth::id()) {
+            abort(403, 'Action non autorisée.');
+        }
+
+        $category = Category::all();
+        return view('ads.edit', compact('ads', 'category'));
+    }
+
+    public function update(Request $request,$id)
+    {
+        $ads = Ads::findOrFail($id);
+        if ($ads->user_id !== Auth::id()) {
+            abort(403, 'Action non autorisée.');
+        }
+
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string|max:2000',
+            'price' => 'required|numeric|min:0',
+            'location' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
+            'image' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+        ]);
+        if ($request->hasFile('image')) {
+            if ($ads->image && \Storage::disk('public')->exists($ads->image)) {
+                \Storage::disk('public')->delete($ads->image);
+            }
+
+            $imageName = time() . '_' . uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
+            $validatedData['image'] = $request->file('image')->storeAs('images', $imageName, 'public');
+        }
+        $ads->update($validatedData);
+
+        return redirect()->route('home')->with('success', 'Publicité mise à jour avec succès.');
+    }
+}

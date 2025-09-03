@@ -29,8 +29,8 @@
     <div class="main-header">
         <div class="container-fluid container-xl">
             <div class="d-flex py-3 align-items-center justify-content-between">
-                <a href="index.html" class="logo d-flex align-items-center">
-                    <h1 class="sitename">Free Ads</h1>
+                <a href="/" class="logo d-flex align-items-center">
+                    <h1 class="sitename">Free Annonces</h1>
                 </a>
                 <form class="search-form desktop-search-form">
                     <div class="input-group">
@@ -56,27 +56,26 @@
 
                             </div>
                             <div class="dropdown-body">
-                                <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                <a class="dropdown-item d-flex align-items-center" href="/">
                                     <i class="bi bi-person-circle me-2"></i>
                                     <span>Accueil</span>
                                 </a>
-                                <a class="dropdown-item d-flex align-items-center" href="account.html">
+                                <a class="dropdown-item d-flex align-items-center" href="/contact">
                                     <i class="bi bi-bag-check me-2"></i>
                                     <span>Contact</span>
                                 </a>
+                                @auth<a class="dropdown-item d-flex align-items-center" href="#">
+                                    <i class="bi bi-logout me-2"></i>
+                                    <span>Déconnexion</span>
+                                </a>@endauth
 
                             </div>
                             <div class="dropdown-footer">
-                                <a href="register.html" class="btn btn-primary w-100 mb-2">Connexion</a>
-                                <a href="login.html" class="btn btn-outline-primary w-100">Inscription</a>
+                                @guest<a href="/login" class="btn btn-primary w-100 mb-2">Connexion</a>
+                                <a href="/register" class="btn btn-outline-primary w-100">Inscription</a>@endguest
                             </div>
                         </div>
                     </div>
-                    <!--<a href="account.html" class="header-action-btn d-none d-md-block">
-                        <i class="bi bi-heart"></i>
-                        <span class="badge">0</span>
-                    </a>
-                    <i class="mobile-nav-toggle d-xl-none bi bi-list me-0"></i>-->
                 </div>
             </div>
         </div>
@@ -85,18 +84,25 @@
         <div class="container-fluid container-xl position-relative">
             <nav id="navmenu" class="navmenu">
                 <ul>
-                    <li><a href="index.html">Accueil</a></li>
-                    <li><a href="about.html">Categories</a></li>
-                    <li><a href="category.html" class="active">Mes pubs</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li class="dropdown"><a href="#"><span>Compte</span> <i
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/">Categories</a></li>
+                    @auth<li><a href="/" class="active">Mes annonces</a></li>@endauth
+                    <li><a href="/contact">Contact</a></li>
+                    @auth<li>
+                        <a href="#" onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('logoutForm').submit();}">Déconnexion</a>
+                        <form method="post" id="logoutForm" action="/logout">
+                            @csrf
+                        </form>
+                    </li>@endauth
+                    @guest<li class="dropdown"><a href="#"><span>Compte</span> <i
                                 class="bi bi-chevron-down toggle-dropdown"></i></a>
                         <ul>
-                            <li><a href="#">Connexion</a></li>
-                            <li><a href="#">Inscription</a></li>
-                            <li><a href="#">Déconnexion</a></li>
+                            <li><a href="{{route('login.submit')}}">Connexion</a></li>
+                            <li><a href="/login">Inscription</a></li>
+
                         </ul>
-                    </li>
+
+                    </li>@endguest
                 </ul>
             </nav>
         </div>
@@ -124,10 +130,10 @@
             <div class="row gy-3 align-items-center">
                 <div class="col-lg-6 col-md-12">
                     <div class="copyright">
-                        <p>© <span>Copyright</span> <strong class="sitename">Free Ads</strong>. All Rights Reserved.</p>
+                        <p>© <span>Copyright</span> <strong class="sitename">Annonces</strong>. All Rights Reserved.</p>
                     </div>
                     <div class="credits mt-1">
-                        Designed by <a href="#">Free Ads</a>
+                        Designed by <a href="#">Annonces</a>
                     </div>
                 </div>
             </div>
@@ -145,5 +151,57 @@
 <script src="{{asset('assets/vendor/drift-zoom/Drift.min.js')}}"></script>
 <script src="{{asset('assets/vendor/purecounter/purecounter_vanilla.js')}}"></script>
 <script src="{{asset('assets/js/main.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script type="text/javascript">
+    $('.alert')
+        .fadeIn(300)
+        .delay(2800)
+        .animate({ marginRight: '-100%' }, 1000, 'swing',function() {
+                $(this).remove()
+            }
+        );
+</script>
 </body>
 </html>
+<style>
+    .alert {
+        font-family: Arial, sans-serif;
+        padding: 8px 30px;
+        border-radius: 4px;
+        font-weight: 400;
+        position: fixed;
+        /*top: 20px;*/
+        top: 200px;
+        right: 20px;
+        font-size: 16px;
+        color: #fff;
+        z-index: 10000;
+    }
+
+
+    .alert-success {
+        background-color: green;
+        color: #fff;
+    }
+
+    .alert-danger {
+        background: #d14130;
+        color: #fff;
+    }
+
+    .alert-warning {
+        color: #FFF;
+        background: #00baf3;
+        border-color: #faebcc;
+    }
+
+    @media only screen and (max-width: 1050px) {
+        .flash {
+            text-align: center;
+            right: 0;
+            left: 50%;
+            width: 300px;
+            margin-left: -150px;
+        }
+    }
+</style>
