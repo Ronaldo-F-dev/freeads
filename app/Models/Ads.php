@@ -7,6 +7,7 @@
 
     class Ads extends Model{
         use HasFactory;
+        protected $fillable = ['title', 'description', 'price', 'location', 'category_id', 'user_id', 'image'];
 
         public function User(): BelongsTo
         {
@@ -16,5 +17,26 @@
         public function Category(): BelongsTo
         {
             return $this->belongsTo(Category::class);
+        }
+
+        public function searchByCategory($query, $categoryId)
+        {
+            return $query->where('category_id', $categoryId);
+        }
+
+        public function search($query, $search)
+        {
+            return $query->where('title', 'like', "%{$search}%")
+                ->orWhere('description', 'like', "%{$search}%");
+        }
+
+        public function searchPriceBetween($query, $min, $max)
+        {
+            return $query->whereBetween('price', [$min, $max]);
+        }
+
+        public function searchByLocation($query, $location)
+        {
+            return $query->where('location', 'like', "%{$location}%");
         }
     }

@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // Redirect if user connected
     public function showLogin(){
         if(Auth::check()){
             session()->flash('danger', 'Vous êtes déjà connecté.');
@@ -16,13 +15,8 @@ class AuthController extends Controller
         return view('login');
     }
 
-    // logique login
     public function login(Request $request){
 
-        /*$request ->validate([
-            'email' => 'required|email',
-            'password' => 'required|string'
-        ]);*/
         $info =$request->all() ;
         $credentials=[
             'email' => $info['email'],
@@ -36,10 +30,6 @@ class AuthController extends Controller
         return back()->withErrors(['email' => 'Mauvais Email ou mot de passe.']);
 
     }
-
-
-    // Fonction logout
-
     public function logout(){
         Auth::logout();
         session()->flash('success', 'Bye Bye');

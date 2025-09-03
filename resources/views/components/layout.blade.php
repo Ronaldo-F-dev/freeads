@@ -64,7 +64,7 @@
                                     <i class="bi bi-bag-check me-2"></i>
                                     <span>Contact</span>
                                 </a>
-                                @auth<a class="dropdown-item d-flex align-items-center" href="/logout">
+                                @auth<a class="dropdown-item d-flex align-items-center" href="#">
                                     <i class="bi bi-logout me-2"></i>
                                     <span>Déconnexion</span>
                                 </a>@endauth
@@ -88,7 +88,12 @@
                     <li><a href="/">Categories</a></li>
                     @auth<li><a href="/" class="active">Mes pubs</a></li>@endauth
                     <li><a href="/contact">Contact</a></li>
-                    @auth<li><a href="/logout">Déconnexion</a></li>@endauth
+                    @auth<li>
+                        <a href="#" onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('logoutForm').submit();}">Déconnexion</a>
+                        <form method="post" id="logoutForm" action="/logout">
+                            @csrf
+                        </form>
+                    </li>@endauth
                     @guest<li class="dropdown"><a href="#"><span>Compte</span> <i
                                 class="bi bi-chevron-down toggle-dropdown"></i></a>
                         <ul>

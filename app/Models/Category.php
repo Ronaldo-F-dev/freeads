@@ -9,5 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Category extends Model{
     use HasFactory;
-
+    public function ads()
+    {
+        return $this->hasMany(Ads::class, 'category_id', 'id');
+    }
 }
