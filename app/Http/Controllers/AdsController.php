@@ -50,7 +50,7 @@ class AdsController extends Controller
             $ads->image = $path;
             $ads->location = $validatedData['adresse'];
             $ads->category_id = $validatedData['category_id'];
-            $ads->user_id = Auth::id(); // Utilisateur authentifié
+            $ads->user_id = Auth::id();
             $ads->save();
 
             Mail::to(Auth::user()->email)->send(new AdsNew());

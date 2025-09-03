@@ -30,7 +30,7 @@
         <div class="container-fluid container-xl">
             <div class="d-flex py-3 align-items-center justify-content-between">
                 <a href="/" class="logo d-flex align-items-center">
-                    <h1 class="sitename">Free Ads</h1>
+                    <h1 class="sitename">Free Annonces</h1>
                 </a>
                 <form class="search-form desktop-search-form">
                     <div class="input-group">
@@ -86,7 +86,7 @@
                 <ul>
                     <li><a href="/">Accueil</a></li>
                     <li><a href="/">Categories</a></li>
-                    @auth<li><a href="/" class="active">Mes pubs</a></li>@endauth
+                    @auth<li><a href="/" class="active">Mes annonces</a></li>@endauth
                     <li><a href="/contact">Contact</a></li>
                     @auth<li>
                         <a href="#" onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('logoutForm').submit();}">Déconnexion</a>
@@ -130,10 +130,10 @@
             <div class="row gy-3 align-items-center">
                 <div class="col-lg-6 col-md-12">
                     <div class="copyright">
-                        <p>© <span>Copyright</span> <strong class="sitename">Free Ads</strong>. All Rights Reserved.</p>
+                        <p>© <span>Copyright</span> <strong class="sitename">Annonces</strong>. All Rights Reserved.</p>
                     </div>
                     <div class="credits mt-1">
-                        Designed by <a href="#">Free Ads</a>
+                        Designed by <a href="#">Annonces</a>
                     </div>
                 </div>
             </div>
