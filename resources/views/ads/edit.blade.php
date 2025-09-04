@@ -21,7 +21,7 @@
                                     <h3>Publication</h3>
                                     <p>Modifier votre publication</p>
                                 </div>
-
+                                @include('components/flash-messages')
                                 <form class="auth-form-content" method="post" action="{{route('ads.update',$ads->id)}}" enctype="multipart/form-data">
                                     @csrf
                                     @method('PUT')
