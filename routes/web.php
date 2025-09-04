@@ -1,12 +1,14 @@
 <?php
 
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\PasswordController;
-use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdsController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\DetailAnnonceController;
+
 
 Route::get('/', [HomeController::class,'index'])->name('home');
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -26,3 +28,5 @@ Route::post("/reset/password/send",[PasswordController::class,"sendLink"])->name
 Route::get("/reset/password/send",function (){
     return view("/send");
 })->name("password.reset.send");
+
+Route::get('/ads/{id}/detail', [DetailAnnonceController::class, 'show'])->name("annonce.detail");

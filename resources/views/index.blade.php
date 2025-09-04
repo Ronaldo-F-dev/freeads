@@ -123,7 +123,8 @@
                             <div class="row g-4" id="ads-container">
                                 @forelse($ads as $ad)
                                     <div class="col-6 col-xl-4">
-                                        <div class="product-card" data-aos="zoom-in">
+                                        <a href=" {{ route('annonce.detail', $ad->id) }}">
+                                            <div class="product-card" data-aos="zoom-in">
                                             <div class="product-image">
                                                 @if($ad->image)
                                                     <img src="{{ asset('storage/' . $ad->image) }}" class="main-image img-fluid" alt="{{ $ad->title }}">
@@ -156,6 +157,7 @@
                                                 @endif
                                             </div>
                                         </div>
+                                        </a>
                                     </div>
                                 @empty
                                     <div class="col-12">
