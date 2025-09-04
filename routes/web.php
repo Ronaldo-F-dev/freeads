@@ -26,3 +26,4 @@ Route::get('/register', [RegisterController::class, 'showRegister'])->name('regi
 Route::get("/profil",[ProfilController::class,"show"])->name("show.profil");
 Route::post('/register', [RegisterController::class, 'Register'])->name('regtration.register');
 Route::get('/article',[ArtController::class,'showPrivate'])->name('Personal');
+Route::delete("/ads/{id}", [AdsController::class,"delete"])->name("ads.delete");

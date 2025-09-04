@@ -41,7 +41,9 @@
                                                     @else
                                                         Aucune annonce trouvée
                                                     @endif
-                                                </p>
+                                            </p>
+                                                
+                                                
                                         </div>
                                     </div>
                                 </div>
@@ -72,6 +74,16 @@
                                                 <div class="product-meta">
                                                     <small class="text-muted">Par {{ $ad->user->name ?? 'Anonyme' }}</small>
                                                 </div>
+                                                 <div class="d-flex justify-content-between mx-auto">
+                                                        <a href="{{route('ads.edit', $ad->id)}}"><i class="text text-warning bi bi-pencil"></i></a>
+                                                        <a href="#" onclick="if(confirm('Attention ! Supprimer ? ')){document.getElementById('deleteForm{{$ad->id}}').submit();}">
+                                                            <i class="text text-danger bi bi-trash"></i>
+                                                        </a>
+                                                        <form method="post" action="{{route('ads.delete',$ad->id)}}" id="deleteForm{{$ad->id}}">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                        </form>
+                                                    </div>
                                             </div>
                                         </div>
                                     </div>
@@ -86,6 +98,7 @@
                                 @endforelse
                             </div>
                         </div>
+                        
                     </section>
                     <section id="category-pagination" class="category-pagination section">
                         <div class="container" id="pagination-container">
