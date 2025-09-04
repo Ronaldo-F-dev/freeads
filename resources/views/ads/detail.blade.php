@@ -25,8 +25,12 @@
           <div class="col-lg-7" data-aos="zoom-in" data-aos-delay="150">
             <div class="product-gallery">
               <div class="main-showcase">
-                <div class="image-zoom-container w-50 h-50">
-                  <img src="{{ $annonce->image }}" alt="Image associee à l'annonce " cllass="img-fluid main-product-image drift-zoom" id="main-product-image" data-zoom="{{ $annonce->image }}">
+                <div class="image-zoom-container w-50 h-50">  
+                  @if($annonce->image)
+                  <img src="{{asset('storage/' . $annonce->image) }}" alt="{{ $annonce->title }}" cllass="img-fluid main-product-image drift-zoom" id="main-product-image" data-zoom="{{ $annonce->image }}">
+                  @else
+                  <img src="{{ asset('assets/img/placeholder.jpg') }}" class="main-image img-fluid" alt="{{ $annonce->title }}">
+                  @endif
                 </div>
               </div>
             </div>
