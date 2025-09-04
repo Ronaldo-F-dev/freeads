@@ -87,7 +87,7 @@
                                                 </div>
                                             </form>
                                         </div>
-
+                                        @include('components/flash-messages')
                                         <div class="settings-section" data-aos="fade-up" data-aos-delay="200">
                                             <h3>Securité</h3>
                                             <form class="php-email-form settings-form" method="post" action="{{route('update.password')}}">
