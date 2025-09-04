@@ -65,16 +65,16 @@
               <!-- Purchase Options -->
               <div class="purchase-section">
                  @if($annonce->user->id === Auth::id())
-                <div class="action-buttons">
+                <div class="action-buttons ">
                   <a href="{{route('ads.edit', $annonce->id)}}">
-                  <button class="btn primary-action">
+                  <button class="btn btn-warning text-light ">
                     <i class="bi bi-pencil"></i>
                     Modifier
                   </button>
                   </a>
 
                   <a href="#" onclick="if(confirm('Attention ! Supprimer ? ')){document.getElementById('deleteForm{{$annonce->id}}').submit();}">
-                  <button class="btn secondary-action">
+                  <button class="btn btn-danger">
                     <i class="bi bi-trash"></i>
                     Supprimer
                   </button>
