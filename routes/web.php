@@ -30,3 +30,5 @@ Route::get("/forgot-password/sent", function () {
 })->name("password.reset.sent");
 Route::get("/reset-password/{token}", [PasswordController::class, "reset"])->name("password.reset");
 Route::post("/reset-password", [PasswordController::class, "update"])->name("password.update");
+Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
+Route::post('/register', [RegisterController::class, 'Register'])->name('regtration.register');
