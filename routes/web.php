@@ -21,6 +21,7 @@ Route::delete("/ads/{id}", [AdsController::class,"delete"])->name("ads.delete");
 Route::get("/profil",[ProfilController::class,"show"])->name("show.profil");
 Route::put("/profil",[ProfilController::class,"update"])->name("update.profil");
 Route::put("/profil/update/password",[ProfilController::class,"changePassword"])->name("update.password");
+Route::delete('/profil/{id}', [ProfilController::class, 'destroy'])->name('profil.destroy');
 Route::get('/ads/search', [SearchController::class, 'search'])->name('ads.search');
 Route::get("/forgot-password", function () {
     return view("send");

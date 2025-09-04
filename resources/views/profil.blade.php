@@ -5,7 +5,7 @@
                 <h1 class="mb-2 mb-lg-0">Profil</h1>
                 <nav class="breadcrumbs">
                     <ol>
-                        <li><a href="{{route('home')}}">Accueil</a></li>
+                        <li><a href="{{ route('home') }}">Accueil</a></li>
                         <li class="current">Profil</li>
                     </ol>
                 </nav>
@@ -14,7 +14,8 @@
         <section id="account" class="account section">
             <div class="container" data-aos="fade-up" data-aos-delay="100">
                 <div class="mobile-menu d-lg-none mb-4">
-                    <button class="mobile-menu-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#profileMenu">
+                    <button class="mobile-menu-toggle" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#profileMenu">
                         <i class="bi bi-grid"></i>
                         <span>Menu</span>
                     </button>
@@ -27,20 +28,21 @@
                                     <img src="assets/img/person/person-f-1.webp" alt="Profile" loading="lazy">
                                     <span class="status-badge"><i class="bi bi-shield-check"></i></span>
                                 </div>
-                                <h4>{{$user->name}}</h4>
+                                <h4>{{ $user->name }}</h4>
                                 <div class="user-status">
                                     <i class="bi bi-award"></i>
-                                    <span>Membre {{$user->created_at->diffForHumans()}}</span>
+                                    <span>Membre {{ $user->created_at->diffForHumans() }}</span>
                                 </div>
                             </div>
 
                             <nav class="menu-nav">
                                 <div class="menu-footer">
-                                    <a href="#" class="btn btn-danger" onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('deconnexionForm').submit();}">
+                                    <a href="#" class="btn btn-danger"
+                                        onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('deconnexionForm').submit();}">
                                         <i class="bi bi-box-arrow-right text-white"></i>
                                         <span class="text text-white">Déconnexion</span>
                                     </a>
-                                    <form id="deconnexionForm" method="post" action="{{route('logout')}}">
+                                    <form id="deconnexionForm" method="post" action="{{ route('logout') }}">
                                         @csrf
                                     </form>
                                 </div>
@@ -58,59 +60,71 @@
                                     <div class="settings-content">
                                         <div class="settings-section" data-aos="fade-up">
                                             <h3>Informations Personnelles</h3>
-                                            <form class="php-email-form settings-form" method="post" action="{{route('update.profil')}}">
+                                            <form class="php-email-form settings-form" method="post"
+                                                action="{{ route('update.profil') }}">
                                                 @method('PUT')
                                                 @csrf
                                                 <div class="row g-3">
                                                     <div class="col-md-6">
                                                         <label for="lastName" class="form-label">Nom complet</label>
-                                                        <input type="text" name="name" class="form-control" id="lastName" value="{{$user->name}}" required="">
+                                                        <input type="text" name="name" class="form-control"
+                                                            id="lastName" value="{{ $user->name }}" required="">
                                                     </div>
                                                     @error('name')
-                                                    <div class="alert alert-danger">{{ $message }}</div>
+                                                        <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
                                                     <div class="col-md-6">
                                                         <label for="email" class="form-label">Email</label>
-                                                        <input type="email" name="email" class="form-control" id="email" value="{{$user->email}}" required="">
+                                                        <input type="email" name="email" class="form-control"
+                                                            id="email" value="{{ $user->email }}" required="">
                                                     </div>
                                                     @error('email')
-                                                    <div class="alert alert-danger">{{ $message }}</div>
+                                                        <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
                                                     <div class="col-md-6">
                                                         <label for="phone" class="form-label">Phone</label>
-                                                        <input type="tel" name="phone" class="form-control" id="phone" value="+229 0199653843">
+                                                        <input type="tel" name="phone" class="form-control"
+                                                            id="phone" value="+229 0199653843">
                                                     </div>
                                                 </div>
 
                                                 <div class="form-buttons">
-                                                    <button type="submit" class="btn-save">Appliquer les modifications</button>
+                                                    <button type="submit" class="btn-save">Appliquer les
+                                                        modifications</button>
                                                 </div>
                                             </form>
                                         </div>
                                         @include('components/flash-messages')
                                         <div class="settings-section" data-aos="fade-up" data-aos-delay="200">
                                             <h3>Securité</h3>
-                                            <form class="php-email-form settings-form" method="post" action="{{route('update.password')}}">
+                                            <form class="php-email-form settings-form" method="post"
+                                                action="{{ route('update.password') }}">
                                                 @method('PUT')
                                                 @csrf
                                                 <div class="row g-3">
                                                     <div class="col-md-12">
-                                                        <label for="currentPassword" class="form-label">Mot de passe actuel</label>
-                                                        <input type="password" name="current_password" class="form-control" id="currentPassword" required="">
+                                                        <label for="currentPassword" class="form-label">Mot de passe
+                                                            actuel</label>
+                                                        <input type="password" name="current_password"
+                                                            class="form-control" id="currentPassword" required="">
                                                     </div>
                                                     @error('current_password')
-                                                    <div class="alert alert-danger">{{ $message }}</div>
+                                                        <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
                                                     <div class="col-md-6">
-                                                        <label for="newPassword" class="form-label">Nouveau mot de passe</label>
-                                                        <input type="password" name="new_password" class="form-control" id="newPassword" required="">
+                                                        <label for="newPassword" class="form-label">Nouveau mot de
+                                                            passe</label>
+                                                        <input type="password" name="new_password"
+                                                            class="form-control" id="newPassword" required="">
                                                     </div>
                                                     @error('new_password')
-                                                    <div class="alert alert-danger">{{ $message }}</div>
+                                                        <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
                                                     <div class="col-md-6">
-                                                        <label for="confirmPassword" class="form-label">Confirmer le nouveau mot de passe</label>
-                                                        <input type="password" name="password_confirmation" class="form-control" id="confirmPassword" required="">
+                                                        <label for="confirmPassword" class="form-label">Confirmer le
+                                                            nouveau mot de passe</label>
+                                                        <input type="password" name="password_confirmation"
+                                                            class="form-control" id="confirmPassword" required="">
                                                     </div>
                                                     @error('password_confirmation')
                                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -118,17 +132,29 @@
                                                 </div>
 
                                                 <div class="form-buttons">
-                                                    <button type="submit" class="btn-save">Changer mon mot de passe</button>
+                                                    <button type="submit" class="btn-save">Changer mon mot de
+                                                        passe</button>
                                                 </div>
 
                                             </form>
                                         </div>
-                                        <div class="settings-section danger-zone" data-aos="fade-up" data-aos-delay="300">
+                                        <div class="settings-section danger-zone" data-aos="fade-up"
+                                            data-aos-delay="300">
                                             <h3>Supprimer mon compte</h3>
+                                            <form action="{{ route('profil.destroy', Auth::id()) }}" method="POST"
+                                                id="deleteProfil">
+                                                @method('DELETE')
+                                                @csrf
+                                            </form>
                                             <div class="danger-zone-content">
-                                                <p>Une fois votre compte supprimé, vous ne pourrez plus revenir en arrière. Soyez-en sûr.</p>
-                                                <button type="button" class="btn-danger">Supprimer mon compte</button>
+                                                <p>Une fois votre compte supprimé, vous ne pourrez plus revenir en
+                                                    arrière. Soyez-en sûr.</p>
+                                                <button class="btn-danger" href="#"
+                                                    onclick="if(confirm('êtes-vous sûr de supprimer votre compte ? Cette action est irréversible.')){document.getElementById('deleteProfil').submit();}">Supprimer
+                                                    mon
+                                                    compte</button>
                                             </div>
+
                                         </div>
                                     </div>
                                 </div>

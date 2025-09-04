@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -44,4 +45,12 @@ class ProfilController extends Controller
 
         return redirect()->route("show.profil")->with("success", "Mot de passe changé avec succès");
     }
+
+    public function destroy($idUser)
+{
+    $user = User::findOrFail($idUser);
+    $user->ads()->delete();
+    $user->delete();
+    return redirect()->route('home')->with('success', 'Compte supprimé avec succès.');
+}
 }
