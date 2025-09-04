@@ -36,6 +36,7 @@
                         </div>
                         <div class="pricing-range-widget widget-item">
                             <h3 class="widget-title">Prix</h3>
+                            <form method="GET" action="{{ route('ads.search') }}">
                             <div class="price-range-container">
                                 <div class="current-range mb-3">
                                     <span class="min-price">0 FCFA</span>
@@ -45,8 +46,8 @@
                                 <div class="range-slider">
                                     <div class="slider-track"></div>
                                     <div class="slider-progress"></div>
-                                    <input type="range" class="min-range" min="0" max="1000000" value="{{ request('min_price') }}" step="5000">
-                                    <input type="range" class="max-range" min="0" max="1000000" value="{{ request('max_price') }}" step="5000">
+                                    <input type="range" class="min-range" min="0" max="1000000" value="{{ request('min_price') }}" step="5000" name="min_price">
+                                    <input type="range" class="max-range" min="0" max="1000000" value="{{ request('max_price') }}" step="5000" name="max_price">
                                 </div>
 
                                 <div class="price-inputs mt-3">
@@ -69,9 +70,10 @@
                                 </div>
 
                                 <div class="filter-actions mt-3">
-                                    <button type="button" class="btn btn-sm btn-primary w-100">Appliquer le filtre</button>
+                                    <button type="submit" class="btn btn-sm btn-primary w-100">Appliquer le filtre</button>
                                 </div>
                             </div>
+                            </form>
                         </div>
                         <div class="brand-filter-widget widget-item">
                             <h3 class="widget-title">Filtrer par adresse</h3>
