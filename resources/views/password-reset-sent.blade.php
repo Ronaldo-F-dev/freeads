@@ -1,1 +1,1 @@
-<?php
+<p>Mail envoyé</p>

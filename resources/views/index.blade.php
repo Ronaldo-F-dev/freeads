@@ -26,7 +26,7 @@
                                 </div>
                                 @foreach($categories as $category)
                                     <div class="category-item">
-                                        <a href="#" class="category-filter" data-category="{{ $category->id }}">
+                                        <a href="{{ route('ads.search', ['category_id' => $category->id]) }}" class="category-filter" data-category="{{ $category->id }}">
                                             <span>{{ $category->name }}</span>
                                             <span class="count">({{ $category->ads_count }})</span>
                                         </a>
@@ -45,8 +45,8 @@
                                 <div class="range-slider">
                                     <div class="slider-track"></div>
                                     <div class="slider-progress"></div>
-                                    <input type="range" class="min-range" min="0" max="1000000" value="0" step="5000">
-                                    <input type="range" class="max-range" min="0" max="1000000" value="1000000" step="5000">
+                                    <input type="range" class="min-range" min="0" max="1000000" value="{{ request('min_price') }}" step="5000">
+                                    <input type="range" class="max-range" min="0" max="1000000" value="{{ request('max_price') }}" step="5000">
                                 </div>
 
                                 <div class="price-inputs mt-3">
@@ -76,14 +76,17 @@
                         <div class="brand-filter-widget widget-item">
                             <h3 class="widget-title">Filtrer par adresse</h3>
                             <div class="brand-filter-content">
-                                <div class="brand-search">
-                                    <input type="text" class="form-control" placeholder="Rechercher une ville...">
-                                    <i class="bi bi-search"></i>
-                                </div>
-                                <div class="brand-actions">
-                                    <button class="btn btn-sm btn-outline-primary">Appliquer le filtre</button>
-                                    <button class="btn btn-sm btn-link">Effacer tout</button>
-                                </div>
+                                <form method="GET" action="{{ route('ads.search') }}">
+                                    @csrf
+                                    <div class="brand-search">
+                                        <input type="text" class="form-control" placeholder="Rechercher une ville..." value="{{ request('address') }}">
+                                        <i class="bi bi-search"></i>
+                                    </div>
+                                    <div class="brand-actions">
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">Appliquer le filtre</button>
+                                        <button type="reset" class="btn btn-sm btn-link">Effacer tout</button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -96,20 +99,29 @@
                                     <div class="col-12 col-md-6 col-lg-6">
                                         <div class="filter-item">
                                             <label for="sortBy" class="form-label">Trier par</label>
-                                            <select class="form-select" id="sortBy">
-                                                <option value="Date(Décroissant)" selected>Plus récent</option>
-                                                <option value="Date(Croissant)">Plus ancien</option>
-                                                <option value="Titre A-Z">Titre A-Z</option>
-                                                <option value="Titre Z-A">Titre Z-A</option>
-                                                <option value="Prix(Croissant)">Prix croissant</option>
-                                                <option value="Prix(Décroissant)">Prix décroissant</option>
-                                            </select>
+                                            <form method="GET" action="{{ route('ads.search') }}">
+                                                <input type="hidden" name="annonce" value="{{ request('annonce') }}">
+                                                <input type="hidden" name="min_price" value="{{ request('min_price') }}">
+                                                <input type="hidden" name="max_price" value="{{ request('max_price') }}">
+                                                <input type="hidden" name="address" value="{{ request('address') }}">
+                                                <input type="hidden" name="category_id" value="{{ request('category_id') }}">
+                                                <select class="form-select" name="sortBy" id="sortBy" onchange="this.form.submit()">
+                                                    <option value="" disabled {{ request('sortBy') == '' ? 'selected' : '' }}>Choisir</option>
+                                                    <option value="Date(Décroissant)" {{ request('sortBy') == 'Date(Décroissant)' ? 'selected' : '' }}>Plus récent</option>
+                                                    <option value="Date(Croissant)" {{ request('sortBy') == 'Date(Croissant)' ? 'selected' : '' }}>Plus ancien</option>
+                                                    <option value="Titre A-Z" {{ request('sortBy') == 'Titre A-Z' ? 'selected' : '' }}>Titre A-Z</option>
+                                                    <option value="Titre Z-A" {{ request('sortBy') == 'Titre Z-A' ? 'selected' : '' }}>Titre Z-A</option>
+                                                    <option value="Prix(Croissant)" {{ request('sortBy') == 'Prix(Croissant)' ? 'selected' : '' }}>Prix croissant</option>
+                                                    <option value="Prix(Décroissant)" {{ request('sortBy') == 'Prix(Décroissant)' ? 'selected' : '' }}>Prix décroissant</option>
+                                                </select>
+                                            </form>
+
                                         </div>
                                     </div>
                                     <div class="col-12 col-md-6 col-lg-6">
                                         <div class="results-info">
                                             <p id="results-info" class="mb-0 pt-4">
-                                                {{ count($ads) }} ads(s) trouvée(s)
+                                                {{ count($ads) }} annonce(s) trouvée(s)
                                             </p>
                                         </div>
                                     </div>
@@ -171,7 +183,7 @@
                     </section>
 
                             {{$ads->links()}}
-                        
+
                 </div>
             </div>
         </div>

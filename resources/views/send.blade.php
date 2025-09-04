@@ -31,7 +31,8 @@
                                     </div>
                                     @endif
                                 </div>
-                                <form class="auth-form-content" method="POST" action="{{route('password.reset.submit')}}">
+                                @include('components/flash-messages')
+                                <form class="auth-form-content" method="POST" action="{{route('password.email')}}">
                                     @method("POST")
                                 @csrf
                                     <div class="input-group mb-3">

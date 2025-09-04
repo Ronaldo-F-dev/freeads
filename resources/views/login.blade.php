@@ -21,15 +21,7 @@
                                     <h3>Bon retour</h3>
                                     <p>Connectez-vous à votre compte</p>
 
-                                    @if($errors->any())
-                                    <div class="bg-red p-3">
-                                        <p class="text-red-700">Erreur: </p>
-                                        <span class="text-red-700">
-                                            {{$errors->first()}}
-                                        </span>
-                                        <br>
-                                    </div>
-                                    @endif
+                                    @include('components/flash-messages')
                                 </div><form class="auth-form-content" method="POST" action="{{route('login.submit')}}">
                                 @csrf
                                     <div class="input-group mb-3">
@@ -64,7 +56,7 @@
                                             <input type="checkbox" id="rememberLogin">
                                             <label for="rememberLogin">Garder ma session active</label>
                                         </div>
-                                        <a href="{{route('password.reset')}}" class="forgot-password">Mot de passe oublié ?</a>
+                                        <a href="{{ route('password.request') }}" class="forgot-password">Mot de passe oublié ?</a>
                                     </div>
 
                                     <button type="submit" name="submit" class="auth-btn primary-btn mb-3">

@@ -31,9 +31,11 @@
                                     </div>
                                     @endif
                                 </div>
-                                <form class="auth-form-content" method="POST" action="{{route('reset.password')}}">
-                                    @method("POST")
+                                @include('components/flash-messages')
+                                <form class="auth-form-content" method="POST" action="{{route('password.update')}}">
                                 @csrf
+                                    <input type="hidden" name="token" value="{{ $token }}">
+                                    <input type="hidden" name="email" value="{{ $email }}">
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
                                         <i class="bi bi-envelope"></i>
