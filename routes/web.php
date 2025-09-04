@@ -1,12 +1,13 @@
 <?php
 
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\PasswordController;
-use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdsController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\RegisterController;
 
 Route::get('/', [HomeController::class,'index'])->name('home');
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

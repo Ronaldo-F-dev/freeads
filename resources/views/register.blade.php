@@ -2,6 +2,7 @@
     <main class="main">
         <div class="page-title light-background">
             <div class="container d-lg-flex justify-content-between align-items-center">
+                @include('components/flash-messages')
                 <h1 class="mb-2 mb-lg-0">Se connecter</h1>
                 <nav class="breadcrumbs">
                     <ol>
@@ -22,52 +23,49 @@
                                     <p>Créer votre compte</p>
                                 </div>
 
-                                <form class="auth-form-content">
+                                <form class="auth-form-content" action="{{ route('register') }}" method="POST">
+                                    @csrf
                                     <div class="input-group mb-3">
-                    <span class="input-icon">
-                      <i class="bi bi-person-fill"></i>
-                    </span>
-                                        <input type="text" class="form-control" placeholder="name" required=""
-                                               autocomplete="on">
-                                    </div>                                   
-                                    <div class="input-group mb-3">
-                    <span class="input-icon">
-                      <i class="bi bi-envelope"></i>
-                    </span>
-                                        <input type="email" class="form-control" placeholder="Adresse email" required=""
-                                               autocomplete="email">
+                                        <span class="input-icon">
+                                            <i class="bi bi-person-fill"></i>
+                                        </span>
+                                        <input type="text" class="form-control" placeholder="name" name="name" required="">
                                     </div>
-                                     <div class="input-group mb-3">
-                    <span class="input-icon">
-                      <i class="bi bi-telephone"></i>
-                    </span>
-                                        <input type="tel" class="form-control" placeholder="number" required=""
-                                               autocomplete="on">
-                                    </div> 
                                     <div class="input-group mb-3">
-                    <span class="input-icon">
-                      <i class="bi bi-lock"></i>
-                    </span>
+                                        <span class="input-icon">
+                                            <i class="bi bi-envelope"></i>
+                                        </span>
+                                        <input type="email" class="form-control" placeholder="Adresse email"
+                                            required="" name="email">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <span class="input-icon">
+                                            <i class="bi bi-telephone"></i>
+                                        </span>
+                                        <input type="tel" class="form-control" placeholder="number" name="number" required="">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <span class="input-icon">
+                                            <i class="bi bi-lock"></i>
+                                        </span>
                                         <input type="password" class="form-control" placeholder="Mot de passe"
-                                               required=""
-                                               autocomplete="current-password">
+                                            required="" name="password" autocomplete="current-password">
                                         <span class="password-toggle">
-                      <i class="bi bi-eye"></i>
-                    </span>
+                                            <i class="bi bi-eye"></i>
+                                        </span>
                                     </div>
                                     <div class="input-group mb-3">
-                    <span class="input-icon">
-                      <i class="bi bi-lock"></i>
-                    </span>
-                                        <input type="password" class="form-control" placeholder="Confirmation de Mot de passe"
-                                               required=""
-                                               autocomplete="current-password">
+                                        <span class="input-icon">
+                                            <i class="bi bi-lock"></i>
+                                        </span>
+                                        <input type="password" class="form-control"
+                                            placeholder="Confirmation de Mot de passe" required="" >
                                         <span class="password-toggle">
-                      <i class="bi bi-eye"></i>
-                    </span>
-                                    </div>                                    
+                                            <i class="bi bi-eye"></i>
+                                        </span>
+                                    </div>
 
-                                   
+
 
                                     <button type="submit" class="auth-btn primary-btn mb-3">
                                         Créer votre compte

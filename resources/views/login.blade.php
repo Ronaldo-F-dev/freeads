@@ -75,8 +75,8 @@
 
                                     <div class="switch-form">
                                         <span>Pas de compte ?</span>
-                                        <button type="button" class="switch-btn" data-target="register">Créer un compte
-                                        </button>
+                                        <a href="{{ route('register') }}" class="switch-btn">Créer un compte
+                                        </a>
                                     </div>
                                 </form>
                             </div>
