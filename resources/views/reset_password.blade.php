@@ -2,11 +2,11 @@
     <main class="main">
         <div class="page-title light-background">
             <div class="container d-lg-flex justify-content-between align-items-center">
-                <h1 class="mb-2 mb-lg-0">Réinitialiser votre mot de passe</h1>
+                <h1 class="mb-2 mb-lg-0">Nouveau mot de passe</h1>
                 <nav class="breadcrumbs">
                     <ol>
                         <li><a href="/">Accueil</a></li>
-                        <li class="current">Réinitialiser votre mot de passe</li>
+                        <li class="current">Nouveau mot de passe</li>
                     </ol>
                 </nav>
             </div>
@@ -18,7 +18,7 @@
                         <div class="auth-container" data-aos="fade-in" data-aos-delay="200">
                             <div class="auth-form login-form active">
                                 <div class="form-header">
-                                    <h3>Réinitialiser votre mot de passe</h3>
+                                    <h3>Nouveau mot de passe</h3>
                                     <p>Nous allons vous aider à accéder à votre compte</p>
 
                                     @if($errors->any())
@@ -31,18 +31,26 @@
                                     </div>
                                     @endif
                                 </div>
-                                <form class="auth-form-content" method="POST" action="{{route('password.reset.submit')}}">
+                                <form class="auth-form-content" method="POST" action="{{route('reset.password')}}">
                                     @method("POST")
                                 @csrf
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
                                         <i class="bi bi-envelope"></i>
                                         </span>
-                                        <input type="email" class="form-control" name="email" placeholder="Adresse email" required=""
-                                               autocomplete="email" value="{{old('email')}}">
+                                        <input type="password" class="form-control" name="password" placeholder="nouveau mot de passe" required="">
                                                <!-- @error('email')
                                                <p class="text-red mt-3"> {{$message}} </p>
                                                @enderror -->
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <span class="input-icon">
+                                        <i class="bi bi-envelope"></i>
+                                        </span>
+                                        <input type="password" class="form-control" name="password_confirmation" placeholder="confirmer le nouveau mot de passe" required="">
+                                        <!-- @error('email')
+                                        <p class="text-red mt-3"> {{$message}} </p>
+                                        @enderror -->
                                     </div>
 
 

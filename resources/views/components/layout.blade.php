@@ -31,10 +31,10 @@
                 <a href="/" class="logo d-flex align-items-center">
                     <h1 class="sitename">Free Annonces</h1>
                 </a>
-                <form class="search-form desktop-search-form" id="searchAdsForm" method="POST" action="{{route('ads.search')}}">
+                <form class="search-form desktop-search-form" id="searchAdsForm" method="GET" action="{{route('ads.search')}}">
                     @csrf
                     <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Rechercher une pub ..." name="annonce">
+                        <input type="text" class="form-control" placeholder="Rechercher une pub ..." name="annonce" value="{{ request('annonce') }}">
                         <button class="btn" type="submit">
                             <i class="bi bi-search"></i>
                         </button>
