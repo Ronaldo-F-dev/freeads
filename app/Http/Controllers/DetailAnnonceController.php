@@ -12,10 +12,12 @@ class DetailAnnonceController extends Controller
     //
      public function show($id)
 
-    {   $category = Category::all();
+    {  
         $ads = Ads::with(['category', 'user']);
 
         $annonce= Ads::findOrFail($id);
-        return view('ads.detail', compact('annonce','ads', 'category'));
+
+        $category=$annonce->category;
+        return view('ads.detail', compact('ads', 'annonce', 'category'));
     }
 }

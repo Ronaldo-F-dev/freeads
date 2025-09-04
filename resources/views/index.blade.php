@@ -122,8 +122,9 @@
                         <div class="container" data-aos="fade-up" data-aos-delay="100">
                             <div class="row g-4" id="ads-container">
                                 @forelse($ads as $ad)
+                                <a href=" {{ route('annonce.detail', $ad->id) }}">
                                     <div class="col-6 col-xl-4">
-                                        <a href=" {{ route('annonce.detail', $ad->id) }}">
+                                        
                                             <div class="product-card" data-aos="zoom-in">
                                             <div class="product-image">
                                                 @if($ad->image)
@@ -157,8 +158,9 @@
                                                 @endif
                                             </div>
                                         </div>
-                                        </a>
+                                       
                                     </div>
+                                </a>
                                 @empty
                                     <div class="col-12">
                                         <div class="no-results text-center py-5">
