@@ -20,9 +20,13 @@ Route::delete("/ads/{id}", [AdsController::class,"delete"])->name("ads.delete");
 Route::get("/profil",[ProfilController::class,"show"])->name("show.profil");
 Route::put("/profil",[ProfilController::class,"update"])->name("update.profil");
 Route::put("/profil/update/password",[ProfilController::class,"changePassword"])->name("update.password");
-Route::post("/search",[SearchController::class,"search"])->name("ads.search");
-Route::get("/reset/password",[PasswordController::class,"reset"])->name("password.reset");
-Route::post("/reset/password/send",[PasswordController::class,"sendLink"])->name("password.reset.submit");
-Route::get("/reset/password/send",function (){
-    return view("/send");
-})->name("password.reset.send");
+Route::get('/ads/search', [SearchController::class, 'search'])->name('ads.search');
+Route::get("/forgot-password", function () {
+    return view("send");
+})->name("password.request");
+Route::post("/forgot-password", [PasswordController::class, "sendLink"])->name("password.email");
+Route::get("/forgot-password/sent", function () {
+    return view("password-reset-sent");
+})->name("password.reset.sent");
+Route::get("/reset-password/{token}", [PasswordController::class, "reset"])->name("password.reset");
+Route::post("/reset-password", [PasswordController::class, "update"])->name("password.update");
