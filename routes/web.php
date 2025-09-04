@@ -25,4 +25,4 @@ Route::put("/ads/{id}", [AdsController::class,"update"])->name("ads.update");
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
 Route::get("/profil",[ProfilController::class,"show"])->name("show.profil");
 Route::post('/register', [RegisterController::class, 'Register'])->name('regtration.register');
-Route::post('/article',[ArtController::class,'showPrivate'])->name('Personel');
+Route::get('/article',[ArtController::class,'showPrivate'])->name('Personel');

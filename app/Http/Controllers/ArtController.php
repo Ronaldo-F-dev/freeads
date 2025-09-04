@@ -12,9 +12,9 @@ class ArtController extends Controller
     {
          if(Auth::check()){
             
-            return redirect()->route('Personel');
+            return view('article');
         }
-        return view('article');
+        return redirect()->route('home');;
     }
 
 
