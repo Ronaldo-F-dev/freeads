@@ -8,7 +8,7 @@ use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\RegisterController;
-
+use App\Http\Controllers\DetailAnnonceController;
 Route::get('/', [HomeController::class,'index'])->name('home');
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
@@ -34,3 +34,4 @@ Route::get("/reset-password/{token}", [PasswordController::class, "reset"])->nam
 Route::post("/reset-password", [PasswordController::class, "update"])->name("password.update");
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
 Route::post('/register', [RegisterController::class, 'Register'])->name('regtration.register');
+Route::get('/ads/{id}/detail', [DetailAnnonceController::class, 'show'])->name("annonce.detail");
