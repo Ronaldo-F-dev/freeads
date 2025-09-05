@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdsController;
+use App\Http\Controllers\ArtController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfilController;
@@ -35,3 +36,4 @@ Route::post("/reset-password", [PasswordController::class, "update"])->name("pas
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
 Route::post('/register', [RegisterController::class, 'Register'])->name('regtration.register');
 Route::get('/ads/{id}/detail', [DetailAnnonceController::class, 'show'])->name("annonce.detail");
+Route::get('/article',[ArtController::class,'showPrivate'])->name('Personal');

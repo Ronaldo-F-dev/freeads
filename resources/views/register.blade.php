@@ -29,7 +29,8 @@
                                         <span class="input-icon">
                                             <i class="bi bi-person-fill"></i>
                                         </span>
-                                        <input type="text" class="form-control" placeholder="name" name="name" required="">
+                                        <input type="text" class="form-control" placeholder="name" name="name"
+                                            required="">
                                     </div>
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
@@ -42,7 +43,8 @@
                                         <span class="input-icon">
                                             <i class="bi bi-telephone"></i>
                                         </span>
-                                        <input type="tel" class="form-control" placeholder="number" name="number" required="">
+                                        <input type="tel" class="form-control" placeholder="number" name="number"
+                                            required="">
                                     </div>
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
@@ -59,7 +61,7 @@
                                             <i class="bi bi-lock"></i>
                                         </span>
                                         <input type="password" class="form-control"
-                                            placeholder="Confirmation de Mot de passe" required="" >
+                                            placeholder="Confirmation de Mot de passe" required="">
                                         <span class="password-toggle">
                                             <i class="bi bi-eye"></i>
                                         </span>
