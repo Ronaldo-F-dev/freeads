@@ -30,7 +30,7 @@ Route::get("/forgot-password", function () {
 Route::post("/forgot-password", [PasswordController::class, "sendLink"])->name("password.email");
 Route::get("/forgot-password/sent", function () {
     return view("password-reset-sent");
-})->name("password.reset.sent");
+})->name("password.reset.sent"); 
 Route::get("/reset-password/{token}", [PasswordController::class, "reset"])->name("password.reset");
 Route::post("/reset-password", [PasswordController::class, "update"])->name("password.update");
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');

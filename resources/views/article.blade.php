@@ -37,11 +37,13 @@
                                 @forelse($ads as $ad)
                                     <div class="col-6 col-xl-4">
                                         <div class="product-card" data-aos="zoom-in">
-                                            <div class="product-image">
-                                                <img src="{{ asset('storage/' . $ad->image) }}" class="img-fluid"
-                                                    alt="{{ $ad->title }}">
+                                            <a href="{{ route('annonce.detail', $ad->id) }}">
 
-                                            </div>
+                                                <div class="product-image">
+                                                    <img src="{{ asset('storage/' . $ad->image) }}" class="img-fluid"
+                                                        alt="{{ $ad->title }}">
+                                                </div>
+                                            </a>
                                             <div class="product-badge sale">{{ number_format($ad->price, 0, ',', ' ') }}
                                                 FCFA</div>
                                             <div class="product-details">

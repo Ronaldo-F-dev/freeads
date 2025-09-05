@@ -13,15 +13,12 @@
                         </ol>
                     </nav>
                 </div>
-            </div><!-- End Page Title -->
-
-            <!-- Product Details Section -->
+            </div>
             <section id="product-details" class="product-details section">
 
                 <div class="container" data-aos="fade-up" data-aos-delay="100">
                     @include('components/flash-messages')
                     <div class="row g-4">
-                        <!-- Product Gallery -->
                         <div class="col-lg-7" data-aos="zoom-in" data-aos-delay="150">
                             <div class="product-gallery">
                                 <div class="main-showcase">
@@ -32,9 +29,8 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Product Details -->
+                        </div>
                         <div class="col-lg-5 " data-aos="fade-left" data-aos-delay="200">
                             <div class="product-details mt-2">
                                 <div class="product-badge-container">
@@ -54,7 +50,7 @@
                                 <div class="pricing-section">
                                     <div class="price-display">
                                         <span class="sale-price">{{ $annonce->price }} FCFA</span>
-                                        {{-- <span class="regular-price">$239.99</span> --}}
+
                                     </div>
                                     <div class="savings-info">
                                         <span class="save-amount">Emplacement: </span>
@@ -65,8 +61,6 @@
                                 <div class="product-description">
                                     <p>{{ $annonce->description }}</p>
                                 </div>
-
-                                <!-- Purchase Options -->
                                 <div class="purchase-section">
                                     @if ($annonce->user->id === Auth::id())
                                         <div class="action-buttons ">
