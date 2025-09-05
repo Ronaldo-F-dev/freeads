@@ -18,7 +18,6 @@ Route::get('/ads/new', [AdsController::class,"new"])->name("ads.new");
 Route::post('/ads/new', [AdsController::class,"doNew"]);
 Route::get("/ads/{id}/edit", [AdsController::class,"edit"])->name("ads.edit");
 Route::put("/ads/{id}", [AdsController::class,"update"])->name("ads.update");
-Route::delete("/ads/{id}", [AdsController::class,"delete"])->name("ads.delete");
 Route::get("/profil",[ProfilController::class,"show"])->name("show.profil");
 Route::put("/profil",[ProfilController::class,"update"])->name("update.profil");
 Route::put("/profil/update/password",[ProfilController::class,"changePassword"])->name("update.password");

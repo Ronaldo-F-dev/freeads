@@ -67,7 +67,7 @@
               </div>
  
               <!-- Purchase Options -->
-              <div class="purchase-section">
+              <div class="purchase-section">                                  
                  @if($annonce->user->id === Auth::id())
                 <div class="action-buttons ">
                   <a href="{{route('ads.edit', $annonce->id)}}">
