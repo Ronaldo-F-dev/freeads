@@ -30,28 +30,29 @@
                                             <i class="bi bi-person-fill"></i>
                                         </span>
                                         <input type="text" class="form-control" placeholder="name" name="name"
-                                            required="">
+                                            required="" value="{{ old('name') }}">
                                     </div>
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
                                             <i class="bi bi-envelope"></i>
                                         </span>
                                         <input type="email" class="form-control" placeholder="Adresse email"
-                                            required="" name="email">
+                                            required="" name="email" value="{{ old('email') }}">
                                     </div>
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
                                             <i class="bi bi-telephone"></i>
                                         </span>
-                                        <input type="tel" class="form-control" placeholder="number" name="number"
-                                            required="">
+                                        <input type="tel" class="form-control" placeholder="Téléphone"
+                                            name="number" required="" value="{{ old('number') }}">
                                     </div>
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
                                             <i class="bi bi-lock"></i>
                                         </span>
                                         <input type="password" class="form-control" placeholder="Mot de passe"
-                                            required="" name="password" autocomplete="current-password">
+                                            required="" name="password"
+                                            pattern="(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}">
                                         <span class="password-toggle">
                                             <i class="bi bi-eye"></i>
                                         </span>
@@ -61,7 +62,9 @@
                                             <i class="bi bi-lock"></i>
                                         </span>
                                         <input type="password" class="form-control"
-                                            placeholder="Confirmation de Mot de passe" required="">
+                                            placeholder="Confirmation de Mot de passe" required=""
+                                            name="password_confirmation"
+                                            pattern="(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}">
                                         <span class="password-toggle">
                                             <i class="bi bi-eye"></i>
                                         </span>

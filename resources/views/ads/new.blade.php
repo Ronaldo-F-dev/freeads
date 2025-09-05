@@ -21,7 +21,7 @@
                                     <h3>Publication</h3>
                                     <p>Ajouter une nouvelle publication</p>
                                 </div>
-
+                                @include('components/flash-messages')
                                 <form class="auth-form-content" method="post" enctype="multipart/form-data">
                                     <div class="input-group mb-3">
                                         <select class="form-select" name="category_id" id="category_id" required>
@@ -36,7 +36,7 @@
                                     <div class="input-group mb-3">
                                         <span class="input-icon"><i class="bi bi-pencil"></i></span>
                                         <input type="text" class="form-control" placeholder="titre de la publication"
-                                            required="" name="title">
+                                            required="" name="title" value="{{ old('description') }}">
                                     </div>
                                     @error('title')
                                         <div class="alert alert-danger">{{ $message }}</div>
@@ -44,7 +44,7 @@
                                     <div class="col-12 mb-3">
                                         <div class="form-group">
                                             <div class="input-with-icon">
-                                                <textarea class="form-control" name="description" placeholder="description" style="height: 180px" required=""></textarea>
+                                                <textarea class="form-control" name="description" placeholder="description" style="height: 180px" required="">{{ old('description') }}</textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -61,7 +61,7 @@
                                     <div class="input-group mb-3">
                                         <span class="input-icon"><i class="bi bi-cash"></i></span>
                                         <input type="number" class="form-control" placeholder="prix" required=""
-                                            name="price">
+                                            name="price" value="{{ old('price') }}">
                                     </div>
                                     @error('price')
                                         <div class="alert alert-danger">{{ $message }}</div>

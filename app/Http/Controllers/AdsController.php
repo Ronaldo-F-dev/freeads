@@ -8,8 +8,9 @@ use App\Models\Ads;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
 
 class AdsController extends Controller
 {
@@ -30,14 +31,31 @@ class AdsController extends Controller
             return redirect()->route('login');
         }
 
-        $validatedData = $request->validate([
-            'title' => 'required|string|max:255',
+         $rules = [
+            'title' => ['required','string','max:30',"regex:/^[a-zA-ZÀ-ÖØ-öø-ÿ\s\'-]+$/"],
             'description' => 'required|string|max:2000',
-            'price' => 'required|numeric|min:1',
+            'price' => 'required|numeric|min:100',
             'adresse' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
             'images.*' => 'required|image|mimes:jpeg,jpg,png,webp|max:2048',
-        ]);
+        ];
+        $messages = [
+            "price.min" => "Le prix doit être au moins 100 FCFA",
+            "title.regex" => "Le titre ne doit pas contenir un chiffre",
+            "required" => "Le champs :attribute est obligatoire",
+            "images.mimes" => "Image incorrecte ! Formats autorisés : jpeg,jpg,png,webp"
+        ];
+        $validator = Validator::make(request()->all(), $rules, $messages);
+        if ($validator->fails()) {
+            if(count($validator->getMessageBag()->getMessages()) > 0){
+              $key = array_key_first($validator->getMessageBag()->getMessages());
+              $erreur  = $validator->getMessageBag()->getMessages()[$key][0];
+              return back()->with("error",$erreur)->withInput();
+            }else{
+              return back()->withErrors($validator)->withInput();
+            }
+            
+          }
         $uploadedFiles = [];
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {
@@ -47,14 +65,14 @@ class AdsController extends Controller
             }
             if(count($uploadedFiles) > 0){
                 $ads = new Ads();
-                $ads->title = $validatedData['title'];
-                $ads->description = $validatedData['description'];
-                $ads->price = $validatedData['price'];
+                $ads->title = $request->title;
+                $ads->description = $request->description;
+                $ads->price = $request->price;
                 $ads->image = $uploadedFiles[0];
                 $ads->image2 = $uploadedFiles[1] ?? null;
                 $ads->image3 = $uploadedFiles[2] ?? null;
-                $ads->location = $validatedData['adresse'];
-                $ads->category_id = $validatedData['category_id'];
+                $ads->location = $request->adresse;
+                $ads->category_id = $request->category_id;
                 $ads->user_id = Auth::id();
                 $ads->save();
                 Mail::to(Auth::user()->email)->send(new AdsNew());

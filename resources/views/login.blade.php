@@ -22,32 +22,34 @@
                                     <p>Connectez-vous à votre compte</p>
 
                                     @include('components/flash-messages')
-                                </div><form class="auth-form-content" method="POST" action="{{route('login.submit')}}">
-                                @csrf
+                                </div>
+                                <form class="auth-form-content" method="POST" action="{{ route('login.submit') }}">
+                                    @csrf
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
-                                        <i class="bi bi-envelope"></i>
+                                            <i class="bi bi-envelope"></i>
                                         </span>
-                                        <input type="email" class="form-control" name="email" placeholder="Adresse email" required=""
-                                               autocomplete="email" value="{{old('email')}}">
-                                               <!-- @error('email')
-                                               <p class="text-red mt-3"> {{$message}} </p>
-                                               @enderror -->
+                                        <input type="email" class="form-control" name="email"
+                                            placeholder="Adresse email" required="" autocomplete="email"
+                                            value="{{ old('email') }}">
+                                        <!-- @error('email')
+    <p class="text-red mt-3"> {{ $message }} </p>
+@enderror -->
                                     </div>
 
                                     <div class="input-group mb-3">
                                         <span class="input-icon">
-                                        <i class="bi bi-lock"></i>
+                                            <i class="bi bi-lock"></i>
                                         </span>
-                                        <input type="password" class="form-control" name="password" placeholder="Mot de passe"
-                                               required=""
-                                               autocomplete="current-password" value="{{old('password')}}">
+                                        <input type="password" class="form-control" name="password"
+                                            placeholder="Mot de passe" required="" autocomplete="current-password"
+                                            value="{{ old('password') }}">
                                         <span class="password-toggle">
-                                        <i class="bi bi-eye"></i>
+                                            <i class="bi bi-eye"></i>
                                         </span>
 
                                         @error('password')
-                                        <p class="text-red mt-3"> {{$message}} </p>
+                                            <p class="text-red mt-3"> {{ $message }} </p>
                                         @enderror
                                     </div>
 
@@ -56,7 +58,8 @@
                                             <input type="checkbox" id="rememberLogin">
                                             <label for="rememberLogin">Garder ma session active</label>
                                         </div>
-                                        <a href="{{ route('password.request') }}" class="forgot-password">Mot de passe oublié ?</a>
+                                        <a href="{{ route('password.request') }}" class="forgot-password">Mot de passe
+                                            oublié ?</a>
                                     </div>
 
                                     <button type="submit" name="submit" class="auth-btn primary-btn mb-3">
