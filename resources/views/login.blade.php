@@ -64,7 +64,7 @@
                                             <input type="checkbox" id="rememberLogin">
                                             <label for="rememberLogin">Garder ma session active</label>
                                         </div>
-                                        <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                                        <a href="{{route('password.reset')}}" class="forgot-password">Mot de passe oublié ?</a>
                                     </div>
 
                                     <button type="submit" name="submit" class="auth-btn primary-btn mb-3">

@@ -33,7 +33,7 @@ class AdsController extends Controller
         $validatedData = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:2000',
-            'price' => 'required|numeric|min:0',
+            'price' => 'required|numeric|min:1',
             'adresse' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
             'image' => 'required|image|mimes:jpeg,jpg,png,webp|max:2048',
@@ -103,6 +103,16 @@ class AdsController extends Controller
         }
         $ads->update($validatedData);
 
-        return redirect()->route('home')->with('success', 'Publicité mise à jour avec succès.');
+        return redirect()->route('home')->with('success', 'Annonce mise à jour avec succès.');
+    }
+
+    public function delete(Request $request, $id)
+    {
+        $ads = Ads::findOrFail($id);
+        if ($ads->user_id !== Auth::id()) {
+            abort(403, 'Action non autorisée.');
+        }
+        $ads->delete();
+        return redirect()->route('home')->with('success', 'Annonce supprimée avec succès.');
     }
 }

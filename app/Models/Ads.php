@@ -24,7 +24,7 @@
             return $query->where('category_id', $categoryId);
         }
 
-        public function search($query, $search)
+        public static function search($query, $search)
         {
             return $query->where('title', 'like', "%{$search}%")
                 ->orWhere('description', 'like', "%{$search}%");

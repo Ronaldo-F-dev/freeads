@@ -122,11 +122,14 @@
                         <div class="container" data-aos="fade-up" data-aos-delay="100">
                             <div class="row g-4" id="ads-container">
                                 @forelse($ads as $ad)
+                                <a href=" {{ route('annonce.detail', $ad->id) }}">
                                     <div class="col-6 col-xl-4">
-                                        <div class="product-card" data-aos="zoom-in">
+                                        
+                                            <div class="product-card" data-aos="zoom-in">
                                             <div class="product-image">
                                                 @if($ad->image)
                                                     <img src="{{ asset('storage/' . $ad->image) }}" class="main-image img-fluid" alt="{{ $ad->title }}">
+                                                    <img src="{{ asset('storage/' . $ad->image) }}" class="hover-image img-fluid" alt="Product Variant">
                                                 @else
                                                     <img src="{{ asset('assets/img/placeholder.jpg') }}" class="main-image img-fluid" alt="{{ $ad->title }}">
                                                 @endif
@@ -139,11 +142,25 @@
                                                 </h4>
                                                 <p class="produit-description">{{ Str::limit($ad->description, 60) }}</p>
                                                 <div class="product-meta">
-                                                    <small class="text-muted">Par {{ $ad->user->name ?? 'Anonyme' }}</small>
+                                                    <small class="text-muted">Par {{$ad->user->id === Auth::id() ? "vous" : $ad->user->name ?? 'Anonyme' }}</small>
                                                 </div>
+                                                @if($ad->user->id === Auth::id())
+                                                    <div class="d-flex justify-content-between mx-auto">
+                                                        <a href="{{route('ads.edit', $ad->id)}}"><i class="text text-warning bi bi-pencil"></i></a>
+                                                        <a href="#" onclick="if(confirm('Attention ! Supprimer ? ')){document.getElementById('deleteForm{{$ad->id}}').submit();}">
+                                                            <i class="text text-danger bi bi-trash"></i>
+                                                        </a>
+                                                        <form method="post" action="{{route('ads.delete',$ad->id)}}" id="deleteForm{{$ad->id}}">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                        </form>
+                                                    </div>
+                                                @endif
                                             </div>
                                         </div>
+                                       
                                     </div>
+                                </a>
                                 @empty
                                     <div class="col-12">
                                         <div class="no-results text-center py-5">
@@ -156,53 +173,9 @@
                             </div>
                         </div>
                     </section>
-                    <section id="category-pagination" class="category-pagination section">
-                        <div class="container" id="pagination-container">
-                            @if($ads->hasPages())
-                                <nav class="d-flex justify-content-center" aria-label="Page navigation">
-                                    <ul class="pagination-custom">
-                                        @if($ads->onFirstPage())
-                                            <li class="disabled">
-                                            <span aria-label="Previous page">
-                                                <i class="bi bi-arrow-left"></i>
-                                                <span class="d-none d-sm-inline">Précédent</span>
-                                            </span>
-                                            </li>
-                                        @else
-                                            <li>
-                                                <a href="#" data-page="{{ $ads->currentPage() - 1 }}" class="pagination-link" aria-label="Previous page">
-                                                    <i class="bi bi-arrow-left"></i>
-                                                    <span class="d-none d-sm-inline">Précédent</span>
-                                                </a>
-                                            </li>
-                                        @endif
-                                        @foreach($ads->getUrlRange(1, $ads->lastPage()) as $page => $url)
-                                            @if($page == $ads->currentPage())
-                                                <li><span class="active">{{ $page }}</span></li>
-                                            @else
-                                                <li><a href="#" data-page="{{ $page }}" class="pagination-link">{{ $page }}</a></li>
-                                            @endif
-                                        @endforeach
-                                            @if($ads->hasMorePages())
-                                            <li>
-                                                <a href="#" data-page="{{ $ads->currentPage() + 1 }}" class="pagination-link" aria-label="Next page">
-                                                    <span class="d-none d-sm-inline">Suivant</span>
-                                                    <i class="bi bi-arrow-right"></i>
-                                                </a>
-                                            </li>
-                                        @else
-                                            <li class="disabled">
-                                            <span aria-label="Next page">
-                                                <span class="d-none d-sm-inline">Suivant</span>
-                                                <i class="bi bi-arrow-right"></i>
-                                            </span>
-                                            </li>
-                                        @endif
-                                    </ul>
-                                </nav>
-                            @endif
-                        </div>
-                    </section>
+
+                            {{$ads->links()}}
+                        
                 </div>
             </div>
         </div>

@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Free Ads</title>
+    <title>Free Annonces</title>
     <meta name="description" content="">
     <meta name="keywords" content="">
     <link href="{{asset('assets/img/favicon.png')}}" rel="icon">
@@ -32,9 +31,10 @@
                 <a href="/" class="logo d-flex align-items-center">
                     <h1 class="sitename">Free Annonces</h1>
                 </a>
-                <form class="search-form desktop-search-form">
+                <form class="search-form desktop-search-form" id="searchAdsForm" method="POST" action="{{route('ads.search')}}">
+                    @csrf
                     <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Rechercher une pub ...">
+                        <input type="text" class="form-control" placeholder="Rechercher une pub ..." name="annonce">
                         <button class="btn" type="submit">
                             <i class="bi bi-search"></i>
                         </button>
@@ -52,23 +52,34 @@
                         </button>
                         <div class="dropdown-menu">
                             <div class="dropdown-header">
-                                <h6>Free Ads</h6>
+                                <h6>Free Annonces</h6>
 
                             </div>
                             <div class="dropdown-body">
                                 <a class="dropdown-item d-flex align-items-center" href="/">
-                                    <i class="bi bi-person-circle me-2"></i>
+                                    <i class="bi bi-house me-2"></i>
                                     <span>Accueil</span>
                                 </a>
                                 <a class="dropdown-item d-flex align-items-center" href="/contact">
-                                    <i class="bi bi-bag-check me-2"></i>
+                                    <i class="bi bi-phone me-2"></i>
                                     <span>Contact</span>
                                 </a>
-                                @auth<a class="dropdown-item d-flex align-items-center" href="#">
-                                    <i class="bi bi-logout me-2"></i>
-                                    <span>Déconnexion</span>
-                                </a>@endauth
-
+                                @auth
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center" href="{{route('show.profil')}}">
+                                            <i class="bi bi-person me-2"></i>
+                                            <span>Mon profil</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                    <a class="dropdown-item d-flex align-items-center" href="#" onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('logoutForm').submit();}">
+                                        <i class="bi bi-power me-2"></i>
+                                        <span>Déconnexion</span>
+                                    </a>
+                                    <form method="post" id="logoutForm" action="/logout">
+                                        @csrf
+                                    </form>
+                                </li>@endauth
                             </div>
                             <div class="dropdown-footer">
                                 @guest<a href="/login" class="btn btn-primary w-100 mb-2">Connexion</a>
@@ -86,14 +97,10 @@
                 <ul>
                     <li><a href="/">Accueil</a></li>
                     <li><a href="/">Categories</a></li>
-                    @auth<li><a href="/" class="active">Mes annonces</a></li>@endauth
-                    <li><a href="/contact">Contact</a></li>
                     @auth<li>
-                        <a href="#" onclick="if(confirm('Voulez-vous déconnecter ? ')){document.getElementById('logoutForm').submit();}">Déconnexion</a>
-                        <form method="post" id="logoutForm" action="/logout">
-                            @csrf
-                        </form>
-                    </li>@endauth
+                        <a href="/" class="active">Mes annonces</a></li>@endauth
+                    <li><a href="/contact">Contact</a></li>
+
                     @guest<li class="dropdown"><a href="#"><span>Compte</span> <i
                                 class="bi bi-chevron-down toggle-dropdown"></i></a>
                         <ul>
@@ -144,7 +151,6 @@
         class="bi bi-arrow-up-short"></i></a>
 <div id="preloader"></div>
 <script src="{{asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
-<script src="{{asset('assets/vendor/php-email-form/validate.js')}}"></script>
 <script src="{{asset('assets/vendor/swiper/swiper-bundle.min.js')}}"></script>
 <script src="{{asset('assets/vendor/aos/aos.js')}}"></script>
 <script src="{{asset('assets/vendor/glightbox/js/glightbox.min.js')}}"></script>
@@ -152,6 +158,11 @@
 <script src="{{asset('assets/vendor/purecounter/purecounter_vanilla.js')}}"></script>
 <script src="{{asset('assets/js/main.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    $(document).ready(function(){
+
+    });
+</script>
 <script type="text/javascript">
     $('.alert')
         .fadeIn(300)
