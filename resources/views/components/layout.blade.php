@@ -63,7 +63,7 @@
                                         <i class="bi bi-house me-2"></i>
                                         <span>Accueil</span>
                                     </a>
-                                    <a class="dropdown-item d-flex align-items-center" href="/contact">
+                                    <a class="dropdown-item d-flex align-items-center" href="{{ route('contact') }}">
                                         <i class="bi bi-phone me-2"></i>
                                         <span>Contact</span>
                                     </a>

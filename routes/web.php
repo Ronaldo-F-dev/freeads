@@ -37,3 +37,6 @@ Route::get('/register', [RegisterController::class, 'showRegister'])->name('regi
 Route::post('/register', [RegisterController::class, 'Register'])->name('regtration.register');
 Route::get('/ads/{id}/detail', [DetailAnnonceController::class, 'show'])->name("annonce.detail");
 Route::get('/annonces',[ArtController::class,'myAnnonce'])->name('mes_annonces');
+Route::get('/contact', function(){
+    return view('contact');
+})->name('contact');
