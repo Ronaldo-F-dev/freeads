@@ -7,7 +7,7 @@
 
     class Ads extends Model{
         use HasFactory;
-        protected $fillable = ['title', 'description', 'price', 'location', 'category_id', 'user_id', 'image'];
+        protected $fillable = ['title', 'description', 'price', 'location', 'category_id', 'user_id', 'image','image2','image3'];
 
         public function User(): BelongsTo
         {
