@@ -102,7 +102,7 @@
                     <ul>
                         <li><a href="/">Accueil</a></li>
                         @auth<li>
-                                <a href="/" class="active">Mes annonces</a>
+                                <a href="{{ route('mes_annonces') }}" class="active">Mes annonces</a>
                         </li>@endauth
                         <li><a href="/contact">Contact</a></li>
 

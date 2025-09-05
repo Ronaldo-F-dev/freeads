@@ -36,4 +36,4 @@ Route::post("/reset-password", [PasswordController::class, "update"])->name("pas
 Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
 Route::post('/register', [RegisterController::class, 'Register'])->name('regtration.register');
 Route::get('/ads/{id}/detail', [DetailAnnonceController::class, 'show'])->name("annonce.detail");
-Route::get('/article',[ArtController::class,'showPrivate'])->name('Personal');
+Route::get('/annonces',[ArtController::class,'myAnnonce'])->name('mes_annonces');

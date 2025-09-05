@@ -10,9 +10,9 @@ use Illuminate\Support\Facades\Auth;
 class ArtController extends Controller
 {
     
-     public function showPrivate ()
+     public function myAnnonce ()
     {
-         if(!Auth::check()){
+        if(!Auth::check()){
             
             return redirect()->route('home');
         }
@@ -26,4 +26,3 @@ class ArtController extends Controller
    
 }
        
-

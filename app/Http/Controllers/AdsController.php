@@ -103,7 +103,7 @@ class AdsController extends Controller
         }
         $ads->update($validatedData);
 
-        return redirect()->route('home')->with('success', 'Annonce mise à jour avec succès.');
+        return redirect()->route('annonce.detail',["id" => $id])->with('success', "{$ads->title} mise à jour avec succès.");
     }
 
     public function delete(Request $request, $id)

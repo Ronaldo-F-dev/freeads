@@ -14,7 +14,7 @@
 
         <div class="container">
             <div class="row">
-                
+
                 <div class="col-lg-8">
                     <section id="category-header" class="category-header section">
                         <div class="container" data-aos="fade-up">
@@ -36,14 +36,15 @@
                                     <div class="col-12 col-md-6 col-lg-6">
                                         <div class="results-info">
                                             <p id="results-info" class="mb-0 pt-4">
-                                                    @if(count($ads) > 0)
-                                                        {{ count($ads) }} annonce{{ count($ads) > 1 ? 's' : '' }} trouvée{{ count($ads) > 1 ? 's' : '' }}
-                                                    @else
-                                                        Aucune annonce trouvée
-                                                    @endif
+                                                @if (count($ads) > 0)
+                                                    {{ count($ads) }} annonce{{ count($ads) > 1 ? 's' : '' }}
+                                                    trouvée{{ count($ads) > 1 ? 's' : '' }}
+                                                @else
+                                                    Aucune annonce trouvée
+                                                @endif
                                             </p>
-                                                
-                                                
+
+
                                         </div>
                                     </div>
                                 </div>
@@ -58,32 +59,33 @@
                                     <div class="col-6 col-xl-4">
                                         <div class="product-card" data-aos="zoom-in">
                                             <div class="product-image">
-                                                @if($ad->image)
-                                                    <img src="{{ asset('storage/' . $ad->image) }}" class="main-image img-fluid" alt="{{ $ad->title }}">
-                                                @else
-                                                    <img src="{{ asset('assets/img/placeholder.jpg') }}" class="main-image img-fluid" alt="{{ $ad->title }}">
-                                                @endif
+                                                <img src="{{ asset('storage/' . $ad->image) }}" class="img-fluid"
+                                                    alt="{{ $ad->title }}">
+
                                             </div>
-                                            <div class="product-badge sale">{{ number_format($ad->price, 0, ',', ' ') }} FCFA</div>
+                                            <div class="product-badge sale">{{ number_format($ad->price, 0, ',', ' ') }}
+                                                FCFA</div>
                                             <div class="product-details">
                                                 <div class="product-category">{{ $ad->category->name }}</div>
                                                 <h4 class="product-title">
                                                     <a href="#">{{ Str::limit($ad->title, 30) }}</a>
                                                 </h4>
-                                                <p class="produit-description">{{ Str::limit($ad->description, 60) }}</p>
-                                                <div class="product-meta">
-                                                    <small class="text-muted">Par {{ $ad->user->name ?? 'Anonyme' }}</small>
+                                                <p class="produit-description">{{ Str::limit($ad->description, 60) }}
+                                                </p>
+
+                                                <div class="d-flex justify-content-between mx-auto">
+                                                    <a href="{{ route('ads.edit', $ad->id) }}"><i
+                                                            class="text text-warning bi bi-pencil"></i></a>
+                                                    <a href="#"
+                                                        onclick="if(confirm('Attention ! Supprimer ? ')){document.getElementById('deleteForm{{ $ad->id }}').submit();}">
+                                                        <i class="text text-danger bi bi-trash"></i>
+                                                    </a>
+                                                    <form method="post" action="{{ route('ads.delete', $ad->id) }}"
+                                                        id="deleteForm{{ $ad->id }}">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                    </form>
                                                 </div>
-                                                 <div class="d-flex justify-content-between mx-auto">
-                                                        <a href="{{route('ads.edit', $ad->id)}}"><i class="text text-warning bi bi-pencil"></i></a>
-                                                        <a href="#" onclick="if(confirm('Attention ! Supprimer ? ')){document.getElementById('deleteForm{{$ad->id}}').submit();}">
-                                                            <i class="text text-danger bi bi-trash"></i>
-                                                        </a>
-                                                        <form method="post" action="{{route('ads.delete',$ad->id)}}" id="deleteForm{{$ad->id}}">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                        </form>
-                                                    </div>
                                             </div>
                                         </div>
                                     </div>
@@ -98,48 +100,51 @@
                                 @endforelse
                             </div>
                         </div>
-                        
+
                     </section>
                     <section id="category-pagination" class="category-pagination section">
                         <div class="container" id="pagination-container">
-                            @if($ads->hasPages())
+                            @if ($ads->hasPages())
                                 <nav class="d-flex justify-content-center" aria-label="Page navigation">
                                     <ul class="pagination-custom">
-                                        @if($ads->onFirstPage())
+                                        @if ($ads->onFirstPage())
                                             <li class="disabled">
-                                            <span aria-label="Previous page">
-                                                <i class="bi bi-arrow-left"></i>
-                                                <span class="d-none d-sm-inline">Précédent</span>
-                                            </span>
+                                                <span aria-label="Previous page">
+                                                    <i class="bi bi-arrow-left"></i>
+                                                    <span class="d-none d-sm-inline">Précédent</span>
+                                                </span>
                                             </li>
                                         @else
                                             <li>
-                                                <a href="#" data-page="{{ $ads->currentPage() - 1 }}" class="pagination-link" aria-label="Previous page">
+                                                <a href="#" data-page="{{ $ads->currentPage() - 1 }}"
+                                                    class="pagination-link" aria-label="Previous page">
                                                     <i class="bi bi-arrow-left"></i>
                                                     <span class="d-none d-sm-inline">Précédent</span>
                                                 </a>
                                             </li>
                                         @endif
-                                        @foreach($ads->getUrlRange(1, $ads->lastPage()) as $page => $url)
-                                            @if($page == $ads->currentPage())
+                                        @foreach ($ads->getUrlRange(1, $ads->lastPage()) as $page => $url)
+                                            @if ($page == $ads->currentPage())
                                                 <li><span class="active">{{ $page }}</span></li>
                                             @else
-                                                <li><a href="#" data-page="{{ $page }}" class="pagination-link">{{ $page }}</a></li>
+                                                <li><a href="#" data-page="{{ $page }}"
+                                                        class="pagination-link">{{ $page }}</a></li>
                                             @endif
                                         @endforeach
-                                            @if($ads->hasMorePages())
+                                        @if ($ads->hasMorePages())
                                             <li>
-                                                <a href="#" data-page="{{ $ads->currentPage() + 1 }}" class="pagination-link" aria-label="Next page">
+                                                <a href="#" data-page="{{ $ads->currentPage() + 1 }}"
+                                                    class="pagination-link" aria-label="Next page">
                                                     <span class="d-none d-sm-inline">Suivant</span>
                                                     <i class="bi bi-arrow-right"></i>
                                                 </a>
                                             </li>
                                         @else
                                             <li class="disabled">
-                                            <span aria-label="Next page">
-                                                <span class="d-none d-sm-inline">Suivant</span>
-                                                <i class="bi bi-arrow-right"></i>
-                                            </span>
+                                                <span aria-label="Next page">
+                                                    <span class="d-none d-sm-inline">Suivant</span>
+                                                    <i class="bi bi-arrow-right"></i>
+                                                </span>
                                             </li>
                                         @endif
                                     </ul>
@@ -151,6 +156,5 @@
             </div>
         </div>
     </main>
-    <script>
-    </script>
+    <script></script>
 </x-layout>

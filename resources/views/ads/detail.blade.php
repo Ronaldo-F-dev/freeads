@@ -19,7 +19,7 @@
             <section id="product-details" class="product-details section">
 
                 <div class="container" data-aos="fade-up" data-aos-delay="100">
-
+                    @include('components/flash-messages')
                     <div class="row g-4">
                         <!-- Product Gallery -->
                         <div class="col-lg-7" data-aos="zoom-in" data-aos-delay="150">
@@ -41,7 +41,8 @@
                                     <span class="badge-category">{{ $annonce->category->name }} </span>
                                     <div class="rating-group">
                                         <div class="stars">
-                                            <p>Publié par : <span class="review-text">{{ $annonce->user->name }}</span>
+                                            <p>Publié par : <span
+                                                    class="review-text">{{ $annonce->user->id === Auth::id() ? 'vous' : $annonce->user->name ?? 'Anonyme' }}</span>
                                             </p>
                                         </div>
 
