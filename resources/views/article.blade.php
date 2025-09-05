@@ -22,29 +22,8 @@
                                 <div class="row g-3">
                                     <div class="col-12 col-md-6 col-lg-6">
                                         <div class="filter-item">
-                                            <label for="sortBy" class="form-label">Trier par</label>
-                                            <select class="form-select" id="sortBy">
-                                                <option value="Date(Décroissant)" selected>Plus récent</option>
-                                                <option value="Date(Croissant)">Plus ancien</option>
-                                                <option value="Titre A-Z">Titre A-Z</option>
-                                                <option value="Titre Z-A">Titre Z-A</option>
-                                                <option value="Prix(Croissant)">Prix croissant</option>
-                                                <option value="Prix(Décroissant)">Prix décroissant</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-6">
-                                        <div class="results-info">
-                                            <p id="results-info" class="mb-0 pt-4">
-                                                @if (count($ads) > 0)
-                                                    {{ count($ads) }} annonce{{ count($ads) > 1 ? 's' : '' }}
-                                                    trouvée{{ count($ads) > 1 ? 's' : '' }}
-                                                @else
-                                                    Aucune annonce trouvée
-                                                @endif
-                                            </p>
-
-
+                                            <a href="{{ route('ads.new') }}" class="btn btn-success">Nouvelle
+                                                annonce</a>
                                         </div>
                                     </div>
                                 </div>

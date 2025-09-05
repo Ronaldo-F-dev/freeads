@@ -15,12 +15,15 @@ class AdsFactory extends Factory
     {
         return [
            'title' => $this->faker->word(),
-            'category_id' => $this->faker->numberBetween(1,5),
+            'category_id' => $this->faker->numberBetween(1,10),
             'description' => $this->faker->text(),
             'price' => $this->faker->randomFloat(2, 10),
+            
             'image' => $this->faker->imageUrl(),
+            'image2' => $this->faker->boolean ? $this->faker->imageUrl() : null,
+            'image3' => $this->faker->boolean ? $this->faker->imageUrl() : null,
             'location' => $this->faker->address(),
-            'user_id' => User::class,
+            'user_id' => $this->faker->numberBetween(1,10),
         ];
     }
 
