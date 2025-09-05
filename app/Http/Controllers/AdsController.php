@@ -36,29 +36,38 @@ class AdsController extends Controller
             'price' => 'required|numeric|min:1',
             'adresse' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'required|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'images.*' => 'required|image|mimes:jpeg,jpg,png,webp|max:2048',
         ]);
-
-        if ($request->hasFile('image')) {
-            $imageName = time() . '_' . uniqid() . '.' . $request->file('image')->getClientOriginalExtension();
-            $path = $request->file('image')->storeAs('images', $imageName, 'public');
-
-            $ads = new Ads();
-            $ads->title = $validatedData['title'];
-            $ads->description = $validatedData['description'];
-            $ads->price = $validatedData['price'];
-            $ads->image = $path;
-            $ads->location = $validatedData['adresse'];
-            $ads->category_id = $validatedData['category_id'];
-            $ads->user_id = Auth::id();
-            $ads->save();
-
-            Mail::to(Auth::user()->email)->send(new AdsNew());
-            session()->flash('success', 'Annonce ajoutée avec succès');
-            return redirect('/');
-        } else {
-            return redirect()->back()->withInput()->withErrors(['image' => 'Une image est requise']);
+        $uploadedFiles = [];
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $file) {
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $path = $file->storeAs('images', $filename, 'public');
+                $uploadedFiles[] = $path;
+            }
+            if(count($uploadedFiles) > 0){
+                $ads = new Ads();
+                $ads->title = $validatedData['title'];
+                $ads->description = $validatedData['description'];
+                $ads->price = $validatedData['price'];
+                $ads->image = $uploadedFiles[0];
+                $ads->image2 = $uploadedFiles[1] ?? null;
+                $ads->image3 = $uploadedFiles[2] ?? null;
+                $ads->location = $validatedData['adresse'];
+                $ads->category_id = $validatedData['category_id'];
+                $ads->user_id = Auth::id();
+                $ads->save();
+                Mail::to(Auth::user()->email)->send(new AdsNew());
+                session()->flash('success', 'Annonce ajoutée avec succès');
+                return redirect('/');
+            }else{
+                return back()->with('error',"Au moins une image est néccéssaire");
+            }
+        }else{
+            return back()->with('error',"Au moins une image est néccéssaire");
         }
+            
+        
     }
 
     public function edit(Request $request, $id)

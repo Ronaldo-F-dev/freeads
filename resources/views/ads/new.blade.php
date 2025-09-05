@@ -31,15 +31,15 @@
                                         </select>
                                     </div>
                                     @error('category_id')
-                                    <div class="alert alert-danger">{{ $message }}</div>
+                                        <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                     <div class="input-group mb-3">
                                         <span class="input-icon"><i class="bi bi-pencil"></i></span>
                                         <input type="text" class="form-control" placeholder="titre de la publication"
-                                               required="" name="title">
+                                            required="" name="title">
                                     </div>
                                     @error('title')
-                                    <div class="alert alert-danger">{{ $message }}</div>
+                                        <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                     <div class="col-12 mb-3">
                                         <div class="form-group">
@@ -49,29 +49,30 @@
                                         </div>
                                     </div>
                                     @error('description')
-                                    <div class="alert alert-danger">{{ $message }}</div>
+                                        <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                     <div class="input-group mb-3">
-                                        <input type="file" class="form-control" required="" name="image" accept="image/*">
+                                        <input type="file" class="form-control" required="" name="images[]"
+                                            accept="image/*" multiple>
                                     </div>
                                     @error('image')
-                                    <div class="alert alert-danger">{{ $message }}</div>
+                                        <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                     <div class="input-group mb-3">
                                         <span class="input-icon"><i class="bi bi-cash"></i></span>
-                                        <input type="number" class="form-control" placeholder="prix"
-                                               required="" name="price">
+                                        <input type="number" class="form-control" placeholder="prix" required=""
+                                            name="price">
                                     </div>
                                     @error('price')
-                                    <div class="alert alert-danger">{{ $message }}</div>
+                                        <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                     <div class="input-group mb-3">
                                         <span class="input-icon"><i class="bi bi-telegram"></i></span>
-                                        <input type="text" class="form-control" placeholder="Adresse"
-                                               required="" name="adresse" value="{{old("adresse")}}">
+                                        <input type="text" class="form-control" placeholder="Adresse" required=""
+                                            name="adresse" value="{{ old('adresse') }}">
                                     </div>
                                     @error('adresse')
-                                    <div class="alert alert-danger">{{ $message }}</div>
+                                        <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                     @csrf
                                     <button type="submit" class="auth-btn primary-btn mb-3">
